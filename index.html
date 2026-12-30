@@ -7,12 +7,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <meta name="description"
-      content="Anurag  — Full-Stack Developer and Security Researcher building secure, scalable web applications.">
+      content="Anurag Kumar Das — Junior Full-Stack Developer at Brown Leaf IT and security researcher building practical, secure web applications.">
 
-<meta name="author" content="Anurag ">
+<meta name="author" content="Anurag Kumar Das">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#07090d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anurag Kumar Das — Junior Full-Stack Developer">
+<meta property="og:description" content="Junior Full-Stack Developer at Brown Leaf IT, building practical web applications and exploring application security.">
 
-<title>Anurag  — Full-Stack Developer & Security Researcher</title>
+<title>Anurag Kumar Das — Junior Full-Stack Developer &amp; Security Researcher</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1678,6 +1682,36 @@ footer a:focus-visible{
 
 }
 
+
+/* Production engineering case study */
+.delivery-section { position:relative; overflow:hidden; }
+.delivery-intro { max-width:780px; color:var(--muted, #9aa4b2); line-height:1.8; }
+.delivery-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:22px; align-items:stretch; }
+.delivery-panel { min-width:0; width:100%; }
+.delivery-kicker { color:var(--cyan, #61e8f5); font:600 .72rem/1.4 ui-monospace,monospace; letter-spacing:.16em; text-transform:uppercase; margin-bottom:12px; }
+.delivery-panel h3 { margin:0 0 14px; }
+.delivery-panel p { line-height:1.75; }
+.delivery-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
+.delivery-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:20px; }
+.delivery-stat { padding:14px; border:1px solid var(--border,rgba(255,255,255,.1)); border-radius:12px; background:rgba(255,255,255,.025); min-width:0; }
+.delivery-stat span { display:block; color:var(--muted,#9aa4b2); font-size:.76rem; margin-bottom:7px; }
+.delivery-stat strong { display:block; font-size:.9rem; overflow-wrap:anywhere; }
+.delivery-pipeline { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin:22px 0 26px; }
+.delivery-step { padding:16px 14px; border:1px solid var(--border,rgba(255,255,255,.1)); border-radius:14px; background:rgba(255,255,255,.025); min-width:0; min-height:142px; }
+.delivery-step b { display:block; color:var(--cyan,#61e8f5); font:600 .76rem ui-monospace,monospace; margin-bottom:12px; }
+.delivery-step strong { display:block; font-size:.9rem; line-height:1.35; margin-bottom:8px; overflow-wrap:normal; word-break:normal; }
+.delivery-step span { display:block; color:var(--muted,#9aa4b2); font-size:.78rem; line-height:1.55; overflow-wrap:normal; word-break:normal; }
+.delivery-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:20px; }
+.delivery-list { padding-left:19px; margin:12px 0 0; }
+.delivery-list li { margin:0 0 10px; color:var(--muted,#aab3c0); line-height:1.65; }
+.delivery-env { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; }
+.delivery-env > div { padding:15px; border:1px solid var(--border,rgba(255,255,255,.1)); border-radius:12px; }
+.delivery-env b { display:block; margin-bottom:7px; }
+.delivery-env code { color:var(--cyan,#61e8f5); font-size:.78rem; overflow-wrap:anywhere; }
+.delivery-note { margin-top:18px; padding:15px 17px; border-left:2px solid var(--cyan,#61e8f5); background:rgba(97,232,245,.045); color:var(--muted,#aab3c0); line-height:1.7; }
+@media (max-width:1050px) { .delivery-pipeline { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:560px) { .delivery-pipeline { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .delivery-step { min-height:128px; padding:14px 12px; } .delivery-step strong { font-size:.86rem; } .delivery-step span { font-size:.75rem; } .delivery-columns,.delivery-env { grid-template-columns:1fr; } .delivery-stats { grid-template-columns:1fr 1fr; } }
+
 </style>
 </head>
 
@@ -1735,6 +1769,10 @@ footer a:focus-visible{
         projects
       </a>
 
+      <a href="#delivery">
+        CI/CD
+      </a>
+
       <a href="#security">
         security
       </a>
@@ -1789,7 +1827,7 @@ footer a:focus-visible{
 
         <i></i>
 
-        Currently working as a Full-Stack Developer
+        Currently working as a Junior Full-Stack Developer
 
       </div>
 
@@ -1817,7 +1855,7 @@ footer a:focus-visible{
         &gt;
 
         <b id="typed">
-          Full-Stack Developer
+          Junior Full-Stack Developer
         </b>
 
         <span class="cyan">
@@ -1866,11 +1904,11 @@ footer a:focus-visible{
         <div>
 
           <div class="meta-num">
-            10
+            Django
           </div>
 
           <div class="meta-label">
-            public repos
+            backend engineering
           </div>
 
         </div>
@@ -1879,11 +1917,11 @@ footer a:focus-visible{
         <div>
 
           <div class="meta-num">
-            8+
+            Next.js
           </div>
 
           <div class="meta-label">
-            major builds
+            web applications
           </div>
 
         </div>
@@ -1896,7 +1934,7 @@ footer a:focus-visible{
           </div>
 
           <div class="meta-label">
-            BrownleafIT · started
+            Brown Leaf IT · started
           </div>
 
         </div>
@@ -2020,7 +2058,7 @@ footer a:focus-visible{
             <div class="scan-row">
 
               <span>
-                BrownleafIT
+                Brown Leaf IT
               </span>
 
               <span class="ok">
@@ -2194,7 +2232,7 @@ footer a:focus-visible{
 
           I currently work as a
           <strong>
-            Full-Stack Developer at BrownleafIT
+            Junior Full-Stack Developer at Brown Leaf IT
           </strong>
           since
           <strong>
@@ -2210,7 +2248,7 @@ footer a:focus-visible{
 
           I built
           <strong>
-            BrownleafIT.com from scratch
+            Brownleafit.com from scratch
           </strong>
           and also developed
           <strong>
@@ -2223,14 +2261,17 @@ footer a:focus-visible{
 
         <p>
 
-          My current major project is
-          <strong>
-            Sweet — Multi-Vendor E-Commerce Platform
-          </strong>,
-          a security-focused commerce system involving
-          authentication, RBAC, catalog, cart, checkout,
-          inventory, payments, orders, shipment management
-          and audit/security controls.
+          One of my major assignments at
+          <strong>Brown Leaf IT</strong> is
+          <strong>Sweet — Multi-Vendor E-Commerce Platform</strong>,
+          a client project built with Django REST Framework,
+          Next.js and PostgreSQL. It includes multi-vendor
+          catalog and seller-scoped backend capabilities,
+          cart, checkout, inventory, order splitting,
+          shipment workflows and audit/security controls.
+          Cash on Delivery is enabled; online gateway
+          integrations remain unfinished and are not
+          represented as production-ready.
 
         </p>
 
@@ -2285,7 +2326,7 @@ footer a:focus-visible{
           </small>
 
           <div>
-            Full-Stack Developer
+            Junior Full-Stack Developer
           </div>
 
         </div>
@@ -2298,7 +2339,7 @@ footer a:focus-visible{
           </small>
 
           <div style="color:var(--green)">
-            ● BrownleafIT
+            ● Brown Leaf IT
           </div>
 
         </div>
@@ -2425,7 +2466,7 @@ footer a:focus-visible{
 
         <div class="company">
 
-          BrownleafIT · Current
+          Brown Leaf IT · Current
 
         </div>
 
@@ -2435,7 +2476,7 @@ footer a:focus-visible{
 
           <li>
 
-            Working as a Full-Stack Developer,
+            Working as a Junior Full-Stack Developer,
             building and maintaining practical
             business-focused web applications.
 
@@ -2444,7 +2485,7 @@ footer a:focus-visible{
 
           <li>
 
-            Developed BrownleafIT.com from scratch,
+            Developed Brownleafit.com from scratch,
             working across frontend, backend,
             database and application functionality.
 
@@ -2484,71 +2525,41 @@ footer a:focus-visible{
 
 
 
-      <!-- SWEET -->
+      <!-- SWEET CLIENT PROJECT — PART OF BROWN LEAF IT ROLE -->
 
       <article class="card reveal">
-
-
         <div class="exp-top">
-
-          <div class="exp-title">
-            Full-Stack Developer
-          </div>
-
-          <div class="date">
-            CURRENT
-          </div>
-
+          <div class="exp-title">Client Project: Sweet Marketplace</div>
+          <div class="date">BROWN LEAF IT</div>
         </div>
-
 
         <div class="company">
-
-          Sweet — Multi-Vendor E-Commerce Platform
-
+          Sweet — Multi-Vendor E-Commerce Platform · Client project developed at Brown Leaf IT
         </div>
 
-
         <ul class="list">
-
-
           <li>
-
-            Building a modular monolith e-commerce
-            platform using Django REST Framework,
-            Next.js and PostgreSQL.
-
+            Contributing to a modular-monolith marketplace with a Django REST Framework
+            backend and a Next.js / TypeScript frontend.
           </li>
-
-
           <li>
-
-            Implementing RBAC, secure authentication,
-            transactional checkout and inventory controls.
-
+            Working across role-based access, seller-scoped permissions, catalog,
+            cart, checkout, inventory and order workflows.
           </li>
-
-
           <li>
-
-            Working on payments, orders, shipment
-            management, audit logging and security controls.
-
+            The checkout flow supports multi-seller order splitting and backend-authoritative
+            pricing and inventory handling.
           </li>
-
-
           <li>
-
-            Extending the architecture toward a secure
-            multi-vendor marketplace.
-
+            Cash on Delivery is the enabled payment method; eSewa, Khalti and Paytm
+            provider implementations are placeholders and are not verified end-to-end.
           </li>
-
-
+          <li>
+            Mobile apps are part of the product roadmap; Android and iOS source code
+            is not present in the audited web repository.
+          </li>
         </ul>
-
       </article>
-
 
 
       <!-- PREVIOUS INTERNSHIP -->
@@ -2856,7 +2867,7 @@ footer a:focus-visible{
           </span>
 
           <span class="tag accent">
-            JWT
+            Opaque Token Auth
           </span>
 
           <span class="tag accent">
@@ -3059,11 +3070,11 @@ footer a:focus-visible{
           <div>
 
             <h3>
-              BrownleafIT.com
+              Brown Leaf IT website
             </h3>
 
             <small>
-              Current Work · Full-Stack Development
+              Current Role · Brown Leaf IT
             </small>
 
           </div>
@@ -3074,7 +3085,7 @@ footer a:focus-visible{
             href="https://brownleafit.com"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Open BrownleafIT website"
+            aria-label="Open Brown Leaf IT website"
           >
             ↗
           </a>
@@ -3085,9 +3096,9 @@ footer a:focus-visible{
 
         <p>
 
-          Current full-stack development work involving
-          BrownleafIT.com and practical business-focused
-          software and web applications.
+          Professional development work at Brown Leaf IT, including
+          the company website, its content-managed admin area and
+          deployment automation for the Next.js application.
 
         </p>
 
@@ -3096,12 +3107,12 @@ footer a:focus-visible{
 
 
           <li>
-            Full-Stack Developer since 2083/04/05
+            Junior Full-Stack Developer since 2083/04/05
           </li>
 
 
           <li>
-            Built BrownleafIT.com from scratch
+            Built Brownleafit.com from scratch
           </li>
 
 
@@ -3114,6 +3125,21 @@ footer a:focus-visible{
             Working across frontend, backend and database layers
           </li>
 
+
+          <li>
+            Built admin modules for services, blog, portfolio, testimonials,
+            team, FAQ, clients and leads; added team-member photo uploads
+          </li>
+
+          <li>
+            Set up GitHub Actions CI/CD to build and deploy to cPanel over SSH,
+            with staged releases, health checks and rollback handling
+          </li>
+
+          <li>
+            Verified a successful production deployment and health checks;
+            deployment is not described as zero-downtime
+          </li>
 
           <li>
             Applying responsive and secure development practices
@@ -3143,6 +3169,14 @@ footer a:focus-visible{
 
           <span class="tag">
             Security
+          </span>
+
+          <span class="tag accent">
+            Client Project
+          </span>
+
+          <span class="tag">
+            COD Enabled
           </span>
 
 
@@ -3178,7 +3212,7 @@ footer a:focus-visible{
             </h3>
 
             <small>
-              Django REST Framework · Next.js · PostgreSQL
+              Brown Leaf IT Client Project · Django REST Framework · Next.js
             </small>
 
           </div>
@@ -3189,9 +3223,9 @@ footer a:focus-visible{
 
         <p>
 
-          Security-focused e-commerce platform designed
-          as a modular monolith with a strong foundation
-          for multi-vendor marketplace capabilities.
+          Client project for Brown Leaf IT: a modular-monolith
+          multi-vendor marketplace with a Django REST Framework
+          backend and a Next.js frontend.
 
         </p>
 
@@ -3210,7 +3244,7 @@ footer a:focus-visible{
 
 
           <li>
-            Payment security and idempotency controls
+            Payment lifecycle foundations; COD enabled, online gateways unfinished
           </li>
 
 
@@ -3955,6 +3989,141 @@ footer a:focus-visible{
      SECURITY
 ========================================================= -->
 
+
+<!-- =========================================================
+     PRODUCTION ENGINEERING CASE STUDY
+========================================================= -->
+<section class="delivery-section" id="delivery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">// production engineering · case study</div>
+        <h2>From code to production.<br>Automatically and safely.</h2>
+      </div>
+      <p class="delivery-intro">
+        A practical CI/CD implementation for Brown Leaf IT: build in GitHub Actions,
+        deploy through SSH to cPanel, verify the release, and retain a rollback path.
+      </p>
+    </div>
+
+    <div class="delivery-layout">
+      <article class="card delivery-panel reveal">
+        <div class="delivery-kicker">PROJECT</div>
+        <h3>Brown Leaf IT — GitHub Actions to cPanel</h3>
+        <p>
+          The production application runs on cPanel using CloudLinux Node.js Selector
+          and LiteSpeed/Passenger. Instead of building on the hosting server, the workflow
+          creates the Next.js production build in GitHub Actions and transfers only the
+          required runtime artifacts to the server.
+        </p>
+        <div class="delivery-actions">
+          <a class="btn primary" href="https://brownleafit.com" target="_blank" rel="noopener noreferrer">Visit live website ↗</a>
+          <a class="btn ghost" href="#delivery-flow">View deployment flow ↓</a>
+        </div>
+        <div class="delivery-stats" aria-label="Deployment verification results">
+          <div class="delivery-stat"><span>Production homepage</span><strong>HTTP 200</strong></div>
+          <div class="delivery-stat"><span>Admin route</span><strong>HTTP 200 / login redirect</strong></div>
+          <div class="delivery-stat"><span>Services and blog</span><strong>HTTP 200</strong></div>
+          <div class="delivery-stat"><span>Deploy health endpoint</span><strong>HTTP 200 · OK</strong></div>
+        </div>
+        <p class="delivery-note">
+          Verified after a successful GitHub Actions deployment on 29 Dec 2026.
+          These are historical verification results from that deployment.
+        </p>
+      </article>
+
+      <article class="card delivery-panel reveal" id="delivery-flow">
+        <div class="delivery-kicker">// pipeline implementation</div>
+        <h3>Six stages from commit to verification</h3>
+        <div class="delivery-pipeline">
+          <div class="delivery-step"><b>01</b><strong>Git push</strong><span>main branch</span></div>
+          <div class="delivery-step"><b>02</b><strong>GitHub Actions</strong><span>install · generate · build</span></div>
+          <div class="delivery-step"><b>03</b><strong>Build artifact</strong><span>packaged runtime files</span></div>
+          <div class="delivery-step"><b>04</b><strong>SSH / SCP</strong><span>unique staging release</span></div>
+          <div class="delivery-step"><b>05</b><strong>Activate</strong><span>backup · switch · restart</span></div>
+          <div class="delivery-step"><b>06</b><strong>Health check</strong><span>verify or roll back</span></div>
+        </div>
+        <div class="delivery-kicker">// tools &amp; technologies</div>
+        <div class="tags">
+          <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag accent">GitHub Actions</span>
+          <span class="tag">YAML</span><span class="tag">Linux / Kali</span><span class="tag">Bash / Shell</span>
+          <span class="tag">SSH</span><span class="tag">SCP</span><span class="tag">Node.js</span>
+          <span class="tag">npm</span><span class="tag accent">Next.js</span><span class="tag">Prisma</span>
+          <span class="tag">MariaDB</span><span class="tag">cPanel</span><span class="tag">CloudLinux</span>
+          <span class="tag">Passenger</span><span class="tag">HTTP health checks</span><span class="tag">Rollback strategy</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="delivery-columns">
+      <article class="card reveal">
+        <div class="delivery-kicker">// pipeline implementation</div>
+        <h3>What I engineered</h3>
+        <ul class="delivery-list">
+          <li>Workflow triggers on pushes to <code>main</code> and manual <code>workflow_dispatch</code>.</li>
+          <li>Reproducible dependency installation with <code>npm ci</code>.</li>
+          <li>Prisma client generation and Next.js production build on GitHub-hosted runners.</li>
+          <li>Artifact packaging for the compiled <code>.next</code> output and required runtime files.</li>
+          <li>SSH/SCP transfer to a unique staging/release directory on cPanel.</li>
+          <li>Release activation, Passenger restart through <code>tmp/restart.txt</code> and an HTTP health check.</li>
+          <li>Automatic rollback path if post-deployment verification fails.</li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <div class="delivery-kicker">// production safety</div>
+        <h3>What the deployment protects</h3>
+        <ul class="delivery-list">
+          <li>Preserves the production <code>.env</code> and <code>.htaccess</code> files.</li>
+          <li>Leaves server-side <code>node_modules</code> and persistent uploads in place.</li>
+          <li>Backs up the current <code>.next</code> build, <code>next.config.js</code> and public assets before activation.</li>
+          <li>Does not run <code>npm install</code> or <code>npm build</code> on the cPanel production server.</li>
+          <li>Does not run database migrations or seed scripts during deployment.</li>
+          <li>Does not use <code>rsync --delete</code> to wipe the application directory.</li>
+          <li>Does not copy the local development <code>.env</code> or local database into production.</li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <div class="delivery-kicker">// environment separation</div>
+        <h3>Local development vs production</h3>
+        <p>
+          Set up a separate local MariaDB database and user for development, generated
+          the Prisma client, applied the initial local migration and created a local-only
+          admin account. The local <code>.env</code> is Git-ignored; cPanel retains its own
+          production environment configuration and database credentials.
+        </p>
+        <div class="delivery-env">
+          <div><b>LOCAL · Kali Linux</b><code>localhost · brownleaf_local</code></div>
+          <div><b>PRODUCTION · cPanel / Passenger</b><code>brownleafit.com · production DB</code></div>
+        </div>
+        <p class="delivery-note">The local admin account is not a production account and is not deployed by the workflow.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="delivery-kicker">// troubleshooting &amp; verification</div>
+        <h3>Problems I worked through</h3>
+        <ul class="delivery-list">
+          <li>Aligned local development and CI with the production Node.js runtime.</li>
+          <li>Investigated SSH authentication, private-key encoding and known-host verification for Actions.</li>
+          <li>Resolved deployment staging and release-path issues on cPanel.</li>
+          <li>Checked required Next.js runtime files and build output before deployment.</li>
+          <li>Verified the deployed build through a dedicated health endpoint and live HTTP checks.</li>
+          <li>Kept production database migrations outside the automated release workflow.</li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="delivery-note reveal">
+      <strong>Engineering note:</strong> This is a working small-production deployment pipeline
+      with backups, health verification and rollback handling. It is not presented as a
+      zero-downtime or enterprise-scale platform, and the historical cause of an earlier
+      hosting process-limit incident was not conclusively identified.
+    </p>
+  </div>
+</section>
+
+
 <section
   class="security"
   id="security"
@@ -4240,8 +4409,8 @@ footer a:focus-visible{
 
       <p>
 
-        I'm currently working as a Full-Stack Developer
-        at BrownleafIT and am open to selected development,
+        I'm currently working as a Junior Full-Stack Developer
+        at Brown Leaf IT and am open to selected development,
         freelance and security-focused opportunities.
 
       </p>
@@ -4300,7 +4469,7 @@ footer a:focus-visible{
 
   <span>
 
-    anurag  · ©
+    Anurag Kumar Das · ©
     <span id="year"></span>
 
   </span>
@@ -4334,8 +4503,8 @@ footer a:focus-visible{
 
 const roles = [
 
-  "Full-Stack Developer",
-  "Software Developer",
+  "Junior Full-Stack Developer",
+  "Web Application Developer",
   "Security Researcher",
   "Frontend Developer",
   "Bug Bounty Hunter",
@@ -4742,6 +4911,8 @@ document.addEventListener(
         "aria-label",
         "Open navigation"
       );
+
+      menu.focus();
 
     }
 
