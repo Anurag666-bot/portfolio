@@ -1,4968 +1,666 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description"
-      content="Anurag Kumar Das — Junior Full-Stack Developer at Brown Leaf IT and security researcher building practical, secure web applications.">
-
-<meta name="author" content="Anurag Kumar Das">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#07090d">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Anurag Kumar Das — Junior Full-Stack Developer">
-<meta property="og:description" content="Junior Full-Stack Developer at Brown Leaf IT, building practical web applications and exploring application security.">
-
-<title>Anurag Kumar Das — Junior Full-Stack Developer &amp; Security Researcher</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link
-  href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap"
-  rel="stylesheet"
->
-
-<style>
-
-/* =========================================================
-   ROOT
-========================================================= */
-
-:root{
-  --bg:#07090d;
-  --surface:#0d1118;
-  --surface2:#111722;
-  --line:#202938;
-  --text:#f4f7fb;
-  --muted:#8b95a7;
-  --cyan:#65e6ff;
-  --green:#63e6be;
-  --purple:#a78bfa;
-  --orange:#ffb86b;
-  --danger:#ff6b7a;
-  --max:1180px;
-  --radius:18px;
-}
-
-
-/* =========================================================
-   RESET
-========================================================= */
-
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-html{
-  scroll-behavior:smooth;
-  scroll-padding-top:100px;
-}
-
-body{
-  font-family:Inter,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.6;
-  overflow-x:hidden;
-}
-
-body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:-2;
-
-  background:
-    radial-gradient(
-      circle at 80% 10%,
-      rgba(101,230,255,.10),
-      transparent 28%
-    ),
-    radial-gradient(
-      circle at 10% 70%,
-      rgba(167,139,250,.07),
-      transparent 30%
-    );
-}
-
-body:after{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:-1;
-  opacity:.28;
-
-  background-image:
-    linear-gradient(
-      rgba(255,255,255,.025) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(255,255,255,.025) 1px,
-      transparent 1px
-    );
-
-  background-size:48px 48px;
-
-  mask-image:
-    linear-gradient(
-      to bottom,
-      black,
-      transparent 90%
-    );
-}
-
-a{
-  color:inherit;
-  text-decoration:none;
-}
-
-button,
-input{
-  font:inherit;
-}
-
-button{
-  cursor:pointer;
-}
-
-img{
-  max-width:100%;
-  display:block;
-}
-
-.container{
-  width:min(
-    var(--max),
-    calc(100% - 40px)
-  );
-
-  margin:auto;
-}
-
-.mono{
-  font-family:"DM Mono",monospace;
-}
-
-.muted{
-  color:var(--muted);
-}
-
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
-
-.topbar{
-  position:fixed;
-  top:14px;
-  left:0;
-  right:0;
-  z-index:50;
-}
-
-.nav{
-  position:relative;
-
-  height:62px;
-
-  width:min(
-    1100px,
-    calc(100% - 28px)
-  );
-
-  margin:auto;
-
-  padding:
-    0
-    10px
-    0
-    18px;
-
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-
-  border:
-    1px solid
-    rgba(255,255,255,.09);
-
-  background:
-    rgba(7,9,13,.72);
-
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-
-  border-radius:18px;
-
-  box-shadow:
-    0 14px 40px
-    rgba(0,0,0,.28);
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-
-  font:
-    500 12px
-    "DM Mono",
-    monospace;
-
-  letter-spacing:.02em;
-}
-
-.brand-mark{
-  width:30px;
-  height:30px;
-
-  display:grid;
-  place-items:center;
-
-  border-radius:9px;
-
-  color:#001016;
-
-  background:
-    linear-gradient(
-      135deg,
-      var(--cyan),
-      var(--green)
-    );
-
-  font-weight:700;
-}
-
-.navlinks{
-  display:flex;
-  gap:4px;
-}
-
-.navlinks a{
-  font:
-    400 11px
-    "DM Mono",
-    monospace;
-
-  color:var(--muted);
-
-  padding:9px 11px;
-
-  border-radius:9px;
-
-  transition:.2s ease;
-}
-
-.navlinks a:hover,
-.navlinks a:focus-visible{
-  color:var(--text);
-  background:rgba(255,255,255,.06);
-  outline:none;
-}
-
-.nav-cta{
-  font:
-    500 11px
-    "DM Mono",
-    monospace;
-
-  padding:10px 14px;
-
-  border-radius:10px;
-
-  color:#001016;
-  background:var(--cyan);
-
-  transition:.2s ease;
-}
-
-.nav-cta:hover,
-.nav-cta:focus-visible{
-  transform:translateY(-1px);
-  filter:brightness(1.08);
-  outline:none;
-}
-
-.menu{
-  display:none;
-
-  background:none;
-  border:0;
-
-  color:var(--text);
-
-  font-size:20px;
-
-  padding:5px;
-}
-
-.menu:focus-visible{
-  outline:
-    2px solid
-    var(--cyan);
-
-  outline-offset:4px;
-
-  border-radius:6px;
-}
-
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero{
-  min-height:100vh;
-
-  display:grid;
-  place-items:center;
-
-  padding:
-    140px
-    0
-    80px;
-}
-
-.hero-grid{
-  display:grid;
-
-  grid-template-columns:
-    1.15fr
-    .85fr;
-
-  gap:70px;
-
-  align-items:center;
-}
-
-.status{
-  display:inline-flex;
-  align-items:center;
-
-  gap:8px;
-
-  padding:7px 11px;
-
-  border:
-    1px solid
-    rgba(99,230,190,.22);
-
-  background:
-    rgba(99,230,190,.06);
-
-  border-radius:999px;
-
-  color:var(--green);
-
-  font:
-    500 10px
-    "DM Mono",
-    monospace;
-
-  margin-bottom:25px;
-}
-
-.status i{
-  width:7px;
-  height:7px;
-
-  background:var(--green);
-
-  border-radius:50%;
-
-  box-shadow:
-    0 0 15px
-    var(--green);
-
-  animation:pulse 2s infinite;
-}
-
-@keyframes pulse{
-
-  50%{
-    opacity:.45;
-    transform:scale(.75);
-  }
-
-}
-
-.kicker{
-  font:
-    400 12px
-    "DM Mono",
-    monospace;
-
-  color:var(--cyan);
-
-  margin-bottom:12px;
-}
-
-.hero h1{
-  font-size:
-    clamp(
-      48px,
-      7vw,
-      88px
-    );
-
-  line-height:.96;
-
-  letter-spacing:-.065em;
-
-  font-weight:800;
-
-  max-width:800px;
-}
-
-.hero h1 span{
-  color:transparent;
-
-  -webkit-text-stroke:
-    1px
-    var(--cyan);
-}
-
-.hero-role{
-  margin:
-    22px
-    0
-    20px;
-
-  font:
-    500 clamp(
-      15px,
-      2vw,
-      20px
-    )
-    "DM Mono",
-    monospace;
-
-  color:var(--muted);
-
-  min-height:31px;
-}
-
-.hero-role b{
-  color:var(--cyan);
-  font-weight:500;
-}
-
-.hero-copy{
-  max-width:680px;
-
-  color:var(--muted);
-
-  font-size:15px;
-
-  line-height:1.9;
-}
-
-.hero-actions{
-  display:flex;
-
-  gap:10px;
-
-  flex-wrap:wrap;
-
-  margin-top:30px;
-}
-
-.btn{
-  display:inline-flex;
-
-  align-items:center;
-  justify-content:center;
-
-  gap:8px;
-
-  padding:
-    12px
-    17px;
-
-  border-radius:11px;
-
-  font:
-    500 11px
-    "DM Mono",
-    monospace;
-
-  border:
-    1px solid
-    var(--line);
-
-  transition:.2s ease;
-}
-
-.btn.primary{
-  background:var(--text);
-  color:#07090d;
-  border-color:var(--text);
-}
-
-.btn.ghost{
-  background:
-    rgba(255,255,255,.025);
-
-  color:var(--muted);
-}
-
-.btn:hover,
-.btn:focus-visible{
-  transform:translateY(-2px);
-
-  border-color:var(--cyan);
-
-  outline:none;
-}
-
-.btn.primary:hover{
-  background:var(--cyan);
-  color:#001016;
-}
-
-.hero-meta{
-  display:flex;
-
-  gap:28px;
-
-  margin-top:42px;
-
-  padding-top:22px;
-
-  border-top:
-    1px solid
-    var(--line);
-
-  flex-wrap:wrap;
-}
-
-.meta-num{
-  font:
-    500 22px
-    "DM Mono",
-    monospace;
-}
-
-.meta-label{
-  font-size:10px;
-  color:var(--muted);
-  margin-top:2px;
-}
-
-
-/* =========================================================
-   TERMINAL
-========================================================= */
-
-.hero-terminal{
-  position:relative;
-}
-
-.window{
-  background:
-    rgba(13,17,24,.8);
-
-  border:
-    1px solid
-    rgba(255,255,255,.1);
-
-  border-radius:20px;
-
-  overflow:hidden;
-
-  box-shadow:
-    0 35px 90px
-    rgba(0,0,0,.38);
-
-  transform:rotate(1deg);
-}
-
-.window-bar{
-  height:42px;
-
-  border-bottom:
-    1px solid
-    var(--line);
-
-  display:flex;
-
-  align-items:center;
-
-  padding:
-    0 15px;
-
-  gap:7px;
-}
-
-.dot{
-  width:8px;
-  height:8px;
-
-  border-radius:50%;
-
-  background:#394150;
-}
-
-.window-title{
-  margin:auto;
-
-  color:#596375;
-
-  font:
-    10px
-    "DM Mono",
-    monospace;
-}
-
-.terminal{
-  padding:
-    25px
-    22px
-    28px;
-
-  font:
-    12px/2
-    "DM Mono",
-    monospace;
-
-  min-height:390px;
-
-  color:#aab5c5;
-}
-
-.prompt{
-  color:var(--green);
-}
-
-.cmd{
-  color:var(--text);
-}
-
-.cyan{
-  color:var(--cyan);
-}
-
-.purple{
-  color:var(--purple);
-}
-
-.comment{
-  color:#566172;
-}
-
-.terminal .big{
-  font-size:18px;
-  line-height:1.5;
-
-  margin:10px 0;
-}
-
-.scan{
-  margin-top:15px;
-
-  padding:12px;
-
-  border:
-    1px solid
-    #1d2937;
-
-  border-radius:10px;
-
-  background:#090d13;
-}
-
-.scan-row{
-  display:flex;
-
-  justify-content:space-between;
-
-  gap:20px;
-}
-
-.ok{
-  color:var(--green);
-}
-
-
-/* =========================================================
-   SECTIONS
-========================================================= */
-
-section{
-  padding:105px 0;
-}
-
-.section-head{
-  display:flex;
-
-  align-items:end;
-
-  justify-content:space-between;
-
-  gap:25px;
-
-  margin-bottom:38px;
-}
-
-.eyebrow{
-  font:
-    500 10px
-    "DM Mono",
-    monospace;
-
-  color:var(--cyan);
-
-  text-transform:uppercase;
-
-  letter-spacing:.16em;
-
-  margin-bottom:10px;
-}
-
-h2{
-  font-size:
-    clamp(
-      30px,
-      4vw,
-      48px
-    );
-
-  letter-spacing:-.045em;
-
-  line-height:1.05;
-}
-
-.section-head p{
-  max-width:430px;
-
-  color:var(--muted);
-
-  font-size:13px;
-}
-
-
-/* =========================================================
-   ABOUT
-========================================================= */
-
-.about{
-  border-top:
-    1px solid
-    var(--line);
-
-  border-bottom:
-    1px solid
-    var(--line);
-}
-
-.about-grid{
-  display:grid;
-
-  grid-template-columns:
-    1fr
-    .8fr;
-
-  gap:60px;
-}
-
-.about-copy{
-  color:var(--muted);
-
-  font-size:15px;
-
-  line-height:1.9;
-}
-
-.about-copy p+p{
-  margin-top:16px;
-}
-
-.about-copy strong{
-  color:var(--text);
-}
-
-.info-grid{
-  display:grid;
-
-  grid-template-columns:
-    1fr
-    1fr;
-
-  gap:1px;
-
-  background:var(--line);
-
-  border:
-    1px solid
-    var(--line);
-
-  border-radius:16px;
-
-  overflow:hidden;
-}
-
-.info{
-  background:var(--surface);
-
-  padding:18px;
-}
-
-.info small{
-  display:block;
-
-  color:#586477;
-
-  font:
-    10px
-    "DM Mono",
-    monospace;
-
-  margin-bottom:6px;
-}
-
-.info div{
-  font-size:12px;
-  color:#c9d1dc;
-}
-
-
-/* =========================================================
-   EXPERIENCE
-========================================================= */
-
-.experience{
-  display:grid;
-
-  grid-template-columns:
-    repeat(2,1fr);
-
-  gap:14px;
-}
-
-.card{
-  background:
-    linear-gradient(
-      180deg,
-      rgba(255,255,255,.035),
-      rgba(255,255,255,.015)
-    );
-
-  border:
-    1px solid
-    var(--line);
-
-  border-radius:16px;
-
-  padding:24px;
-
-  transition:.25s ease;
-}
-
-.card:hover{
-  border-color:#344052;
-
-  transform:
-    translateY(-3px);
-}
-
-.exp-top{
-  display:flex;
-
-  justify-content:space-between;
-
-  gap:15px;
-}
-
-.exp-title{
-  font-weight:700;
-  font-size:15px;
-}
-
-.date{
-  font:
-    10px
-    "DM Mono",
-    monospace;
-
-  color:var(--green);
-
-  white-space:nowrap;
-}
-
-.company{
-  color:var(--muted);
-
-  font-size:12px;
-
-  margin:
-    6px
-    0
-    18px;
-}
-
-.list{
-  list-style:none;
-
-  color:var(--muted);
-
-  font-size:12px;
-}
-
-.list li{
-  margin:9px 0;
-
-  padding-left:16px;
-
-  position:relative;
-}
-
-.list li:before{
-  content:"→";
-
-  position:absolute;
-
-  left:0;
-
-  color:var(--cyan);
-}
-
-
-/* =========================================================
-   SKILLS
-========================================================= */
-
-.skills{
-  display:grid;
-
-  grid-template-columns:
-    repeat(5,1fr);
-
-  gap:10px;
-}
-
-.skill{
-  min-height:145px;
-
-  background:var(--surface);
-
-  border:
-    1px solid
-    var(--line);
-
-  border-radius:15px;
-
-  padding:18px;
-}
-
-.skill b{
-  display:block;
-
-  font:
-    500 10px
-    "DM Mono",
-    monospace;
-
-  color:#687486;
-
-  text-transform:uppercase;
-
-  margin-bottom:15px;
-}
-
-.tags{
-  display:flex;
-
-  flex-wrap:wrap;
-
-  gap:6px;
-}
-
-.tag{
-  font:
-    10px
-    "DM Mono",
-    monospace;
-
-  padding:
-    6px
-    8px;
-
-  border:
-    1px solid
-    #273140;
-
-  border-radius:7px;
-
-  color:#b9c3d0;
-
-  background:#0a0e14;
-}
-
-.tag.accent{
-  color:var(--cyan);
-
-  border-color:
-    rgba(101,230,255,.2);
-
-  background:
-    rgba(101,230,255,.05);
-}
-
-
-/* =========================================================
-   PROJECTS
-========================================================= */
-
-.projects-toolbar{
-  display:flex;
-
-  justify-content:space-between;
-
-  align-items:center;
-
-  gap:15px;
-
-  margin-bottom:20px;
-}
-
-.filters{
-  display:flex;
-
-  gap:6px;
-
-  flex-wrap:wrap;
-}
-
-.filter{
-  cursor:pointer;
-
-  border:
-    1px solid
-    var(--line);
-
-  background:transparent;
-
-  color:var(--muted);
-
-  padding:
-    8px
-    11px;
-
-  border-radius:9px;
-
-  font:
-    10px
-    "DM Mono",
-    monospace;
-
-  transition:.2s ease;
-}
-
-.filter.active,
-.filter:hover,
-.filter:focus-visible{
-  color:var(--cyan);
-
-  border-color:
-    rgba(101,230,255,.3);
-
-  background:
-    rgba(101,230,255,.05);
-
-  outline:none;
-}
-
-.github{
-  font:
-    10px
-    "DM Mono",
-    monospace;
-
-  color:var(--muted);
-}
-
-.github:hover,
-.github:focus-visible{
-  color:var(--cyan);
-  outline:none;
-}
-
-.projects{
-  display:grid;
-
-  grid-template-columns:
-    repeat(3,1fr);
-
-  gap:14px;
-}
-
-.project{
-  display:flex;
-
-  flex-direction:column;
-
-  min-height:340px;
-}
-
-.project-top{
-  display:flex;
-
-  align-items:center;
-
-  gap:11px;
-
-  margin-bottom:15px;
-}
-
-.project-icon{
-  width:36px;
-  height:36px;
-
-  display:grid;
-
-  place-items:center;
-
-  flex-shrink:0;
-
-  border-radius:10px;
-
-  background:#111a25;
-
-  border:
-    1px solid
-    #263547;
-
-  font-size:16px;
-}
-
-.project h3{
-  font-size:14px;
-}
-
-.project small{
-  display:block;
-
-  color:#586477;
-
-  font:
-    9px
-    "DM Mono",
-    monospace;
-
-  margin-top:2px;
-}
-
-.project p{
-  color:var(--muted);
-
-  font-size:12px;
-
-  line-height:1.75;
-
-  margin-bottom:14px;
-}
-
-.project .list{
-  margin-bottom:16px;
-}
-
-.project .tags{
-  margin-top:auto;
-}
-
-.project-link{
-  margin-left:auto;
-
-  color:#596575;
-
-  font:
-    14px
-    "DM Mono",
-    monospace;
-
-  transition:.2s ease;
-}
-
-.project-link:hover,
-.project-link:focus-visible{
-  color:var(--cyan);
-  outline:none;
-}
-
-
-/* =========================================================
-   SECURITY
-========================================================= */
-
-.security{
-  border-top:
-    1px solid
-    var(--line);
-
-  border-bottom:
-    1px solid
-    var(--line);
-}
-
-.security-grid{
-  display:grid;
-
-  grid-template-columns:
-    .9fr
-    1.1fr;
-
-  gap:14px;
-}
-
-.security-main{
-  background:
-    linear-gradient(
-      135deg,
-      rgba(101,230,255,.07),
-      rgba(167,139,250,.05)
-    );
-
-  border:
-    1px solid
-    #243444;
-
-  border-radius:18px;
-
-  padding:28px;
-}
-
-.security-main h3{
-  font-size:23px;
-
-  margin-bottom:9px;
-}
-
-.security-main p{
-  color:var(--muted);
-
-  font-size:13px;
-
-  line-height:1.8;
-}
-
-.stats{
-  display:grid;
-
-  grid-template-columns:
-    1fr
-    1fr;
-
-  gap:1px;
-
-  background:var(--line);
-
-  margin-top:25px;
-
-  border:
-    1px solid
-    var(--line);
-
-  border-radius:12px;
-
-  overflow:hidden;
-}
-
-.stat{
-  background:#090d13;
-
-  padding:18px;
-}
-
-.stat strong{
-  display:block;
-
-  font:
-    500 25px
-    "DM Mono",
-    monospace;
-
-  color:var(--cyan);
-}
-
-.stat span{
-  font-size:10px;
-
-  color:var(--muted);
-}
-
-.security-card{
-  background:var(--surface);
-
-  border:
-    1px solid
-    var(--line);
-
-  border-radius:18px;
-
-  padding:28px;
-}
-
-.bar-row{
-  margin:20px 0;
-}
-
-.bar-label{
-  display:flex;
-
-  justify-content:space-between;
-
-  gap:20px;
-
-  color:var(--muted);
-
-  font:
-    11px
-    "DM Mono",
-    monospace;
-
-  margin-bottom:7px;
-}
-
-.bar{
-  height:5px;
-
-  background:#18202b;
-
-  border-radius:9px;
-
-  overflow:hidden;
-}
-
-.bar i{
-  display:block;
-
-  height:100%;
-
-  background:
-    linear-gradient(
-      90deg,
-      var(--cyan),
-      var(--green)
-    );
-
-  border-radius:9px;
-}
-
-
-/* =========================================================
-   CONTACT
-========================================================= */
-
-.contact{
-  text-align:center;
-}
-
-.contact-box{
-  max-width:760px;
-
-  margin:auto;
-
-  border:
-    1px solid
-    var(--line);
-
-  border-radius:24px;
-
-  padding:
-    55px
-    25px;
-
-  background:
-    radial-gradient(
-      circle at 50% 0,
-      rgba(101,230,255,.08),
-      transparent 45%
-    ),
-    var(--surface);
-}
-
-.contact-box h2{
-  margin-bottom:14px;
-}
-
-.contact-box p{
-  max-width:550px;
-
-  margin:auto;
-
-  color:var(--muted);
-
-  font-size:14px;
-}
-
-.contact-actions{
-  display:flex;
-
-  justify-content:center;
-
-  flex-wrap:wrap;
-
-  gap:9px;
-
-  margin-top:25px;
-}
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-footer{
-  border-top:
-    1px solid
-    var(--line);
-
-  padding:
-    25px
-    0;
-
-  color:#5c6879;
-
-  font:
-    10px
-    "DM Mono",
-    monospace;
-
-  display:flex;
-
-  justify-content:space-between;
-
-  gap:15px;
-}
-
-footer a:hover,
-footer a:focus-visible{
-  color:var(--cyan);
-  outline:none;
-}
-
-
-/* =========================================================
-   ANIMATIONS
-========================================================= */
-
-.reveal{
-  opacity:0;
-
-  transform:
-    translateY(18px);
-
-  transition:.65s ease;
-}
-
-.reveal.show{
-  opacity:1;
-  transform:none;
-}
-
-.hidden{
-  display:none!important;
-}
-
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media(max-width:1050px){
-
-  .hero-grid{
-    grid-template-columns:1fr;
-    gap:50px;
-  }
-
-  .hero-terminal{
-    max-width:750px;
-    width:100%;
-    margin:auto;
-  }
-
-  .skills{
-    grid-template-columns:
-      repeat(3,1fr);
-  }
-
-  .projects{
-    grid-template-columns:
-      repeat(2,1fr);
-  }
-
-}
-
-
-@media(max-width:950px){
-
-  .about-grid,
-  .security-grid{
-    grid-template-columns:1fr;
-  }
-
-  .experience{
-    grid-template-columns:1fr;
-  }
-
-}
-
-
-@media(max-width:700px){
-
-  .container{
-    width:min(
-      var(--max),
-      calc(100% - 28px)
-    );
-  }
-
-  .navlinks,
-  .nav-cta{
-    display:none;
-  }
-
-  .menu{
-    display:block;
-  }
-
-  .nav.open .navlinks{
-
-    display:flex;
-
-    position:absolute;
-
-    top:70px;
-
-    left:0;
-    right:0;
-
-    padding:10px;
-
-    background:
-      rgba(7,9,13,.96);
-
-    border:
-      1px solid
-      var(--line);
-
-    border-radius:14px;
-
-    flex-direction:column;
-
-    box-shadow:
-      0 20px 50px
-      rgba(0,0,0,.4);
-  }
-
-  .nav.open .navlinks a{
-    padding:12px;
-  }
-
-  .hero{
-    padding-top:120px;
-  }
-
-  .hero h1{
-    font-size:
-      clamp(
-        46px,
-        15vw,
-        72px
-      );
-  }
-
-  .hero-copy{
-    font-size:14px;
-  }
-
-  .hero-meta{
-    gap:18px;
-  }
-
-  .section-head{
-    display:block;
-  }
-
-  .section-head p{
-    margin-top:12px;
-  }
-
-  .skills{
-    grid-template-columns:
-      1fr 1fr;
-  }
-
-  .projects{
-    grid-template-columns:1fr;
-  }
-
-  .projects-toolbar{
-    display:block;
-  }
-
-  .github{
-    display:block;
-    margin-top:12px;
-  }
-
-  .info-grid{
-    grid-template-columns:1fr;
-  }
-
-  footer{
-    flex-direction:column;
-    text-align:center;
-  }
-
-}
-
-
-@media(max-width:480px){
-
-  .skills{
-    grid-template-columns:1fr;
-  }
-
-  .hero-actions{
-    flex-direction:column;
-  }
-
-  .hero-actions .btn{
-    width:100%;
-  }
-
-  .stats{
-    grid-template-columns:1fr;
-  }
-
-  .terminal{
-    padding:
-      20px
-      16px;
-
-    font-size:11px;
-  }
-
-  .window{
-    transform:none;
-  }
-
-}
-
-
-@media(prefers-reduced-motion:reduce){
-
-  html{
-    scroll-behavior:auto;
-  }
-
-  *,
-  *:before,
-  *:after{
-    animation:none!important;
-    transition:none!important;
-  }
-
-  .reveal{
-    opacity:1;
-    transform:none;
-  }
-
-}
-
-
-/* Production engineering case study */
-.delivery-section { position:relative; overflow:hidden; }
-.delivery-intro { max-width:780px; color:var(--muted, #9aa4b2); line-height:1.8; }
-.delivery-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:22px; align-items:stretch; }
-.delivery-panel { min-width:0; width:100%; }
-.delivery-kicker { color:var(--cyan, #61e8f5); font:600 .72rem/1.4 ui-monospace,monospace; letter-spacing:.16em; text-transform:uppercase; margin-bottom:12px; }
-.delivery-panel h3 { margin:0 0 14px; }
-.delivery-panel p { line-height:1.75; }
-.delivery-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
-.delivery-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:20px; }
-.delivery-stat { padding:14px; border:1px solid var(--border,rgba(255,255,255,.1)); border-radius:12px; background:rgba(255,255,255,.025); min-width:0; }
-.delivery-stat span { display:block; color:var(--muted,#9aa4b2); font-size:.76rem; margin-bottom:7px; }
-.delivery-stat strong { display:block; font-size:.9rem; overflow-wrap:anywhere; }
-.delivery-pipeline { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin:22px 0 26px; }
-.delivery-step { padding:16px 14px; border:1px solid var(--border,rgba(255,255,255,.1)); border-radius:14px; background:rgba(255,255,255,.025); min-width:0; min-height:142px; }
-.delivery-step b { display:block; color:var(--cyan,#61e8f5); font:600 .76rem ui-monospace,monospace; margin-bottom:12px; }
-.delivery-step strong { display:block; font-size:.9rem; line-height:1.35; margin-bottom:8px; overflow-wrap:normal; word-break:normal; }
-.delivery-step span { display:block; color:var(--muted,#9aa4b2); font-size:.78rem; line-height:1.55; overflow-wrap:normal; word-break:normal; }
-.delivery-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:20px; }
-.delivery-list { padding-left:19px; margin:12px 0 0; }
-.delivery-list li { margin:0 0 10px; color:var(--muted,#aab3c0); line-height:1.65; }
-.delivery-env { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; }
-.delivery-env > div { padding:15px; border:1px solid var(--border,rgba(255,255,255,.1)); border-radius:12px; }
-.delivery-env b { display:block; margin-bottom:7px; }
-.delivery-env code { color:var(--cyan,#61e8f5); font-size:.78rem; overflow-wrap:anywhere; }
-.delivery-note { margin-top:18px; padding:15px 17px; border-left:2px solid var(--cyan,#61e8f5); background:rgba(97,232,245,.045); color:var(--muted,#aab3c0); line-height:1.7; }
-@media (max-width:1050px) { .delivery-pipeline { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-@media (max-width:560px) { .delivery-pipeline { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .delivery-step { min-height:128px; padding:14px 12px; } .delivery-step strong { font-size:.86rem; } .delivery-step span { font-size:.75rem; } .delivery-columns,.delivery-env { grid-template-columns:1fr; } .delivery-stats { grid-template-columns:1fr 1fr; } }
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Anurag Kumar Das — Junior Full-Stack Developer at Brown Leaf IT. Building practical web applications, production workflows and exploring web application security.">
+  <meta name="author" content="Anurag Kumar Das">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Anurag Kumar Das — Junior Full-Stack Developer">
+  <meta property="og:description" content="Full-stack development, production engineering and web application security.">
+  <meta name="twitter:card" content="summary">
+  <title>Anurag Kumar Das — Junior Full-Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#080b12; --surface:#101622; --surface-2:#141d2b; --line:#253145;
+      --text:#f2f6fc; --muted:#9aa8bb; --subtle:#718096;
+      --cyan:#71e4f5; --mint:#70e0b5; --violet:#b6a0ff; --amber:#ffc17d;
+      --danger:#ff8190; --max:1160px; --radius:20px;
+      --shadow:0 24px 70px rgba(0,0,0,.32);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 80% 5%,rgba(113,228,245,.12),transparent 30%),radial-gradient(ellipse at 5% 55%,rgba(182,160,255,.09),transparent 32%)}
+    body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+    img,svg{max-width:100%;display:block}
+    .container{width:min(var(--max),calc(100% - 44px));margin-inline:auto}
+    .mono,.eyebrow,.tag,.navlinks a,.brand,.button,.date,.terminal{font-family:"DM Mono",ui-monospace,monospace}
+    .muted{color:var(--muted)}
+    .section{padding:104px 0}
+    .section-border{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .eyebrow{color:var(--cyan);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:38px}
+    h1,h2,h3,p{margin-top:0}
+    h2{font-size:clamp(2rem,4.5vw,3.25rem);line-height:1.08;letter-spacing:-.055em;margin-bottom:0}
+    .section-heading>p{max-width:430px;color:var(--muted);font-size:.9rem;margin:0}
+    .topbar{position:fixed;z-index:100;top:14px;left:0;right:0}
+    .nav{width:min(1100px,calc(100% - 28px));min-height:64px;margin:auto;padding:8px 10px 8px 18px;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(8,11,18,.78);backdrop-filter:blur(22px);box-shadow:0 16px 45px rgba(0,0,0,.28)}
+    .brand{display:flex;align-items:center;gap:10px;font-size:.8rem;white-space:nowrap}
+    .brand-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#071016;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--mint))}
+    .navlinks{display:flex;align-items:center;gap:3px}
+    .navlinks a{font-size:.69rem;color:var(--muted);padding:9px 10px;border-radius:9px;transition:background .2s,color .2s}
+    .navlinks a:hover,.navlinks a[aria-current="location"]{color:var(--text);background:rgba(255,255,255,.07)}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);border-radius:11px;padding:11px 15px;font-size:.72rem;transition:transform .2s,border-color .2s,background .2s}
+    .button:hover{transform:translateY(-2px);border-color:var(--cyan)}
+    .button-primary{background:var(--cyan);border-color:var(--cyan);color:#061016;font-weight:500}
+    .button-primary:hover{background:#a0f0fa}
+    .button-quiet{background:rgba(255,255,255,.035);color:var(--muted)}
+    .menu{display:none;border:0;background:transparent;color:var(--text);font-size:1.4rem;padding:6px}
+    .hero{min-height:100svh;display:grid;align-items:center;padding:145px 0 85px}
+    .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:58px;align-items:center}
+    .availability{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid rgba(112,224,181,.25);border-radius:99px;background:rgba(112,224,181,.07);color:var(--mint);font: .68rem "DM Mono",monospace;margin-bottom:25px}
+    .pulse{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 14px var(--mint)}
+    .hero-kicker{font:.76rem "DM Mono",monospace;color:var(--cyan);margin-bottom:14px}
+    h1{font-size:clamp(3.2rem,7.2vw,6.1rem);line-height:.96;letter-spacing:-.075em;margin:0;max-width:760px}
+    h1 span{color:transparent;-webkit-text-stroke:1.2px var(--cyan)}
+    .hero-role{font:500 clamp(.95rem,2vw,1.2rem) "DM Mono",monospace;color:var(--muted);margin:23px 0 18px;min-height:1.8em}
+    .hero-role strong{color:var(--cyan);font-weight:500}
+    .hero-copy{max-width:650px;color:var(--muted);font-size:1rem;line-height:1.9}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+    .hero-facts{display:flex;gap:24px;flex-wrap:wrap;margin-top:38px;padding-top:22px;border-top:1px solid var(--line)}
+    .fact strong{display:block;font:500 1.35rem "DM Mono",monospace;color:var(--text)}
+    .fact span{display:block;color:var(--subtle);font-size:.68rem;margin-top:3px}
+    .terminal-window{border:1px solid rgba(255,255,255,.11);border-radius:22px;overflow:hidden;background:rgba(15,21,32,.88);box-shadow:var(--shadow);transform:rotate(1deg)}
+    .terminal-bar{height:45px;display:flex;align-items:center;gap:7px;padding:0 16px;border-bottom:1px solid var(--line)}
+    .window-dot{width:8px;height:8px;border-radius:50%;background:#475366}
+    .terminal-title{margin:auto;color:var(--subtle);font: .65rem "DM Mono",monospace}
+    .terminal{padding:24px 23px 28px;color:#aebbd0;font-size:.75rem;line-height:2;min-height:355px}
+    .prompt{color:var(--mint)}.terminal-cyan{color:var(--cyan)}.terminal-violet{color:var(--violet)}.terminal-dim{color:#647187}
+    .terminal-name{font-size:1.18rem;color:var(--text);margin:8px 0}
+    .terminal-status{margin-top:16px;padding:12px 13px;border:1px solid #263449;border-radius:12px;background:#0a1019}
+    .terminal-row{display:flex;justify-content:space-between;gap:15px}
+    .terminal-ok{color:var(--mint)}
+    .terminal-cursor{display:inline-block;width:7px;height:15px;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(2,start) infinite}
+    @keyframes blink{to{visibility:hidden}}
+    .about-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:54px}
+    .about-copy{color:var(--muted);font-size:.94rem;line-height:1.95}
+    .about-copy p{margin-bottom:15px}
+    .about-copy strong{color:var(--text);font-weight:700}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:var(--line);align-self:start}
+    .info{background:var(--surface);padding:17px;min-width:0}
+    .info small{display:block;color:var(--subtle);font:.63rem "DM Mono",monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+    .info div{font-size:.78rem;color:#d2dbe8;overflow-wrap:anywhere}
+    .cards-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .card{min-width:0;padding:24px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(155deg,rgba(255,255,255,.035),rgba(255,255,255,.012));transition:transform .25s,border-color .25s,background .25s}
+    .card:hover{transform:translateY(-3px);border-color:#3a4b64;background:linear-gradient(155deg,rgba(113,228,245,.055),rgba(255,255,255,.012))}
+    .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+    .card-title{font-size:1rem;font-weight:800;margin:0}
+    .date{font-size:.65rem;color:var(--mint);white-space:nowrap}
+    .company{font-size:.78rem;color:var(--muted);margin:7px 0 17px}
+    .clean-list{list-style:none;padding:0;margin:0;color:var(--muted);font-size:.79rem}
+    .clean-list li{position:relative;padding-left:17px;margin:9px 0}
+    .clean-list li::before{content:"↳";position:absolute;left:0;color:var(--cyan)}
+    .skills-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+    .skill-card{padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);min-height:145px}
+    .skill-card h3{font:.67rem "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--subtle);margin:0 0 14px}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{font-size:.63rem;color:#c4cede;padding:6px 8px;border:1px solid #2b394d;border-radius:7px;background:#0b111b}
+    .tag-highlight{color:var(--cyan);border-color:rgba(113,228,245,.24);background:rgba(113,228,245,.055)}
+    .project-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+    .filters{display:flex;gap:6px;flex-wrap:wrap}
+    .filter{border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:transparent;color:var(--muted);font:.64rem "DM Mono",monospace;cursor:pointer}
+    .filter:hover,.filter[aria-pressed="true"]{color:var(--cyan);border-color:rgba(113,228,245,.35);background:rgba(113,228,245,.06)}
+    .repo-link{font:.68rem "DM Mono",monospace;color:var(--muted);white-space:nowrap}
+    .repo-link:hover{color:var(--cyan)}
+    .projects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .project-card{display:flex;flex-direction:column;min-height:350px}
+    .project-heading{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+    .project-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #2b3c52;border-radius:11px;background:#121d2b;font-size:1.1rem}
+    .project-heading h3{font-size:.88rem;margin:0}
+    .project-heading small{display:block;font:.59rem "DM Mono",monospace;color:var(--subtle);margin-top:3px}
+    .project-out{margin-left:auto;color:var(--subtle);font-size:1rem}
+    .project-out:hover{color:var(--cyan)}
+    .project-card>p{font-size:.78rem;color:var(--muted);line-height:1.8;margin-bottom:13px}
+    .project-card .clean-list{font-size:.73rem;margin-bottom:17px}
+    .project-card .tags{margin-top:auto}
+    .project-card[hidden]{display:none}
+    .security-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .security-feature{padding:28px;border:1px solid #2c4052;border-radius:19px;background:radial-gradient(ellipse at 10% 0,rgba(113,228,245,.1),transparent 55%),var(--surface)}
+    .security-feature h3{font-size:1.3rem;margin:0 0 10px}
+    .security-feature>p{font-size:.84rem;color:var(--muted);line-height:1.85}
+    .security-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-top:22px}
+    .security-stat{padding:16px;background:#0b111b}
+    .security-stat strong{display:block;font:500 1.65rem "DM Mono",monospace;color:var(--cyan)}
+    .security-stat span{font-size:.68rem;color:var(--muted)}
+    .security-detail{padding:28px;border:1px solid var(--line);border-radius:19px;background:var(--surface)}
+    .detail-row{padding:15px 0;border-bottom:1px solid var(--line)}
+    .detail-row:last-child{border-bottom:0}
+    .detail-row strong{display:block;font-size:.83rem;margin-bottom:4px}
+    .detail-row span{font-size:.77rem;color:var(--muted);line-height:1.7}
+    .delivery-intro{max-width:450px}
+    .delivery-overview{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .delivery-panel{padding:26px;border:1px solid var(--line);border-radius:18px;background:var(--surface);min-width:0}
+    .delivery-label{font:.68rem "DM Mono",monospace;color:var(--cyan);letter-spacing:.13em;text-transform:uppercase;margin-bottom:10px}
+    .delivery-panel h3{font-size:1.1rem;margin:0 0 12px}
+    .delivery-panel>p{font-size:.82rem;color:var(--muted);line-height:1.85}
+    .pipeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:18px}
+    .pipeline-step{min-width:0;min-height:135px;padding:14px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.02)}
+    .pipeline-step b{display:block;color:var(--cyan);font:.68rem "DM Mono",monospace;margin-bottom:11px}
+    .pipeline-step strong{display:block;font-size:.78rem;line-height:1.4;margin-bottom:7px}
+    .pipeline-step span{display:block;font-size:.68rem;line-height:1.55;color:var(--muted)}
+    .delivery-lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+    .delivery-list{padding-left:18px;margin:12px 0 0;color:var(--muted);font-size:.78rem}
+    .delivery-list li{padding-left:3px;margin:9px 0;line-height:1.7}
+    code{font-family:"DM Mono",monospace;color:var(--cyan);font-size:.92em;overflow-wrap:anywhere}
+    .verification{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:18px}
+    .verify-item{padding:13px;border:1px solid var(--line);border-radius:12px;background:#0b111b}
+    .verify-item span{display:block;color:var(--muted);font-size:.67rem;margin-bottom:5px}
+    .verify-item strong{font:.78rem "DM Mono",monospace;color:var(--mint)}
+    .note{padding:14px 16px;margin-top:16px;border-left:2px solid var(--cyan);background:rgba(113,228,245,.045);color:var(--muted);font-size:.75rem;line-height:1.75}
+    .contact-box{max-width:790px;margin:auto;text-align:center;padding:58px 25px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at 50% 0,rgba(113,228,245,.1),transparent 55%),var(--surface)}
+    .contact-box h2{margin-bottom:14px}
+    .contact-box>p{max-width:570px;margin:0 auto;color:var(--muted);font-size:.88rem}
+    .contact-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:25px}
+    footer{padding:25px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;color:var(--subtle);font:.65rem "DM Mono",monospace}
+    footer a:hover{color:var(--cyan)}
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.is-visible{opacity:1;transform:none}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:1050px){
+      .hero-grid{grid-template-columns:1fr;gap:42px}.terminal-window{max-width:760px;width:100%;margin:auto;transform:none}
+      .skills-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .pipeline{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    @media(max-width:800px){
+      .navlinks,.nav>.button{display:none}.menu{display:block}
+      .nav.is-open .navlinks{position:absolute;top:73px;left:0;right:0;display:flex;flex-direction:column;align-items:stretch;padding:10px;border:1px solid var(--line);border-radius:14px;background:rgba(8,11,18,.98);box-shadow:var(--shadow)}
+      .nav.is-open .navlinks a{padding:12px}
+      .about-grid,.security-grid,.delivery-overview{grid-template-columns:1fr}
+      .section-heading{align-items:start;flex-direction:column;gap:12px}
+    }
+    @media(max-width:600px){
+      .container{width:calc(100% - 30px)}.section{padding:78px 0}.hero{padding:125px 0 65px}
+      .hero-grid{gap:32px}h1{font-size:clamp(3rem,14vw,4.7rem)}.hero-copy{font-size:.9rem}
+      .hero-facts{gap:17px}.fact strong{font-size:1.1rem}
+      .terminal{font-size:.67rem;padding:20px 16px;min-height:0}
+      .cards-2,.projects-grid,.delivery-lower{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:1fr 1fr}
+      .project-toolbar{align-items:flex-start;flex-direction:column}
+      .verification{grid-template-columns:1fr 1fr}
+      .pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .pipeline-step{min-height:120px}
+      .info-grid{grid-template-columns:1fr 1fr}
+      footer{flex-direction:column;text-align:center}
+    }
+    @media(max-width:390px){
+      .skills-grid{grid-template-columns:1fr}
+      .info-grid{grid-template-columns:1fr}
+      .hero-actions{flex-direction:column}
+      .hero-actions .button{width:100%}
+      .security-stats{grid-template-columns:1fr 1fr}
+      .delivery-panel{padding:20px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      .reveal{opacity:1;transform:none}
+    }
+    /* Content remains visible if JavaScript is unavailable. */
+    .no-js .reveal{opacity:1;transform:none}
+  </style>
 </head>
-
-
-<body>
-
-
-<!-- =========================================================
-     NAVIGATION
-========================================================= -->
-
-<header class="topbar">
-
-  <nav
-    class="nav"
-    id="nav"
-    aria-label="Main navigation"
-  >
-
-    <a
-      class="brand"
-      href="#top"
-      aria-label="Anurag Kumar Das home"
-    >
-
-      <span class="brand-mark">
-        A
-      </span>
-
-      <span>
-        anurag.dev
-      </span>
-
-    </a>
-
-
-    <div
-      class="navlinks"
-      id="navigation-links"
-    >
-
-      <a href="#about">
-        about
+<body class="no-js">
+  <header class="topbar">
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Anurag Kumar Das — home">
+        <span class="brand-mark">A</span><span>anurag.dev</span>
       </a>
-
-      <a href="#experience">
-        experience
-      </a>
-
-      <a href="#skills">
-        stack
-      </a>
-
-      <a href="#projects">
-        projects
-      </a>
-
-      <a href="#delivery">
-        CI/CD
-      </a>
-
-      <a href="#security">
-        security
-      </a>
-
-      <a href="#contact">
-        contact
-      </a>
-
-    </div>
-
-
-    <a
-      class="nav-cta"
-      href="#contact"
-    >
-      let's talk ↗
-    </a>
-
-
-    <button
-      class="menu"
-      id="menu"
-      type="button"
-      aria-label="Open navigation"
-      aria-expanded="false"
-      aria-controls="navigation-links"
-    >
-      ☰
-    </button>
-
-  </nav>
-
-</header>
-
-
-
-<main id="top">
-
-
-<!-- =========================================================
-     HERO
-========================================================= -->
-
-<section class="hero">
-
-  <div class="container hero-grid">
-
-
-    <div class="reveal">
-
-      <div class="status">
-
-        <i></i>
-
-        Currently working as a Junior Full-Stack Developer
-
+      <div class="navlinks" id="navigation-links">
+        <a href="#about">about</a><a href="#experience">experience</a><a href="#skills">stack</a>
+        <a href="#projects">projects</a><a href="#delivery">CI/CD</a><a href="#security">security</a><a href="#contact">contact</a>
       </div>
+      <a class="button button-primary" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+      <button class="menu" id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation-links">☰</button>
+    </nav>
+  </header>
 
-
-      <div class="kicker mono">
-
-        // developer · builder · security-minded
-
-      </div>
-
-
-      <h1>
-
-        Anurag<br>
-
-        <span>
-          Kumar Das
-        </span>
-
-      </h1>
-
-
-      <div class="hero-role">
-
-        &gt;
-
-        <b id="typed">
-          Junior Full-Stack Developer
-        </b>
-
-        <span class="cyan">
-          _
-        </span>
-
-      </div>
-
-
-      <p class="hero-copy">
-
-        Full-stack developer and security researcher
-        building practical software systems with a
-        security-first mindset — from business websites
-        and billing software to modern Django, Next.js
-        and PostgreSQL applications.
-
-      </p>
-
-
-      <div class="hero-actions">
-
-        <a
-          class="btn primary"
-          href="#projects"
-        >
-          View selected work ↗
-        </a>
-
-
-        <a
-          class="btn ghost"
-          href="https://github.com/Anurag666-bot"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub ↗
-        </a>
-
-      </div>
-
-
-      <div class="hero-meta">
-
-
-        <div>
-
-          <div class="meta-num">
-            Django
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="availability"><span class="pulse" aria-hidden="true"></span> Junior Full-Stack Developer · Brown Leaf IT</div>
+          <div class="hero-kicker">// developer · builder · security-minded</div>
+          <h1>Anurag<br><span>Kumar Das</span></h1>
+          <div class="hero-role" aria-live="polite">&gt; <strong id="typed">Junior Full-Stack Developer</strong> <span class="terminal-cyan" aria-hidden="true">_</span></div>
+          <p class="hero-copy">I build practical web applications and business software, work across modern frontend and backend stacks, and bring a security-first mindset to the systems I develop.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Explore selected work <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="https://github.com/Anurag666-bot" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="mailto:anuragkarn56@gmail.com">Email me</a>
           </div>
-
-          <div class="meta-label">
-            backend engineering
+          <div class="hero-facts">
+            <div class="fact"><strong>10+</strong><span>private-program reports</span></div>
+            <div class="fact"><strong>Django</strong><span>backend development</span></div>
+            <div class="fact"><strong>Next.js</strong><span>web applications</span></div>
+            <div class="fact"><strong>2026</strong><span>Brown Leaf IT · started</span></div>
           </div>
-
         </div>
 
-
-        <div>
-
-          <div class="meta-num">
-            Next.js
-          </div>
-
-          <div class="meta-label">
-            web applications
-          </div>
-
-        </div>
-
-
-        <div>
-
-          <div class="meta-num">
-            2083/04/05
-          </div>
-
-          <div class="meta-label">
-            Brown Leaf IT · started
-          </div>
-
-        </div>
-
-
-        <div>
-
-          <div class="meta-num">
-            6
-          </div>
-
-          <div class="meta-label">
-            reported bugs
-          </div>
-
-        </div>
-
-
-      </div>
-
-    </div>
-
-
-
-    <!-- =====================================================
-         TERMINAL
-    ====================================================== -->
-
-    <div class="hero-terminal reveal">
-
-      <div class="window">
-
-
-        <div class="window-bar">
-
-          <i class="dot"></i>
-          <i class="dot"></i>
-          <i class="dot"></i>
-
-          <span class="window-title">
-            ~/portfolio — zsh
-          </span>
-
-        </div>
-
-
-        <div class="terminal">
-
-
-          <div>
-
-            <span class="prompt">
-              anurag@dev
-            </span>:
-
-            <span class="cyan">
-              ~
-            </span>$
-
-            <span class="cmd">
-              whoami
-            </span>
-
-          </div>
-
-
-          <div class="big">
-
-            Anurag Kumar Das
-
-          </div>
-
-
-          <div>
-
-            <span class="prompt">
-              anurag@dev
-            </span>:
-
-            <span class="cyan">
-              ~
-            </span>$
-
-            <span class="cmd">
-              cat focus.txt
-            </span>
-
-          </div>
-
-
-          <div>
-
-            <span class="purple">
-              full-stack development
-            </span>
-
-            <br>
-
-            <span class="purple">
-              secure application architecture
-            </span>
-
-            <br>
-
-            <span class="purple">
-              web security & bug bounty
-            </span>
-
-            <br>
-
-            <span class="purple">
-              practical business software
-            </span>
-
-          </div>
-
-
-          <div class="scan">
-
-
-            <div class="scan-row">
-
-              <span>
-                Brown Leaf IT
-              </span>
-
-              <span class="ok">
-                ✓ current
-              </span>
-
+        <div class="reveal">
+          <div class="terminal-window" aria-label="Developer terminal-style introduction">
+            <div class="terminal-bar"><i class="window-dot"></i><i class="window-dot"></i><i class="window-dot"></i><span class="terminal-title">~/anurag — developer profile</span></div>
+            <div class="terminal">
+              <div><span class="prompt">anurag@dev</span>:<span class="terminal-cyan">~</span>$ whoami</div>
+              <div class="terminal-name">Anurag Kumar Das</div>
+              <div><span class="prompt">anurag@dev</span>:<span class="terminal-cyan">~</span>$ cat focus.txt</div>
+              <div class="terminal-violet">full-stack development<br>production engineering<br>web application security<br>practical business software</div>
+              <div class="terminal-status">
+                <div class="terminal-row"><span>Brown Leaf IT</span><span class="terminal-ok">● current role</span></div>
+                <div class="terminal-row"><span>Django / DRF</span><span class="terminal-ok">✓ working stack</span></div>
+                <div class="terminal-row"><span>Next.js / TypeScript</span><span class="terminal-ok">✓ working stack</span></div>
+                <div class="terminal-row"><span>GitHub Actions</span><span class="terminal-ok">✓ CI/CD practice</span></div>
+                <div class="terminal-row"><span>Bugcrowd</span><span class="terminal-ok">✓ bug bounty research</span></div>
+              </div>
+              <div style="margin-top:15px"><span class="prompt">anurag@dev</span>:<span class="terminal-cyan">~</span>$ ./keep-building <span class="terminal-cursor" aria-hidden="true"></span></div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section class="section section-border" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">// about</div><h2>Build. Learn. Improve.</h2></div>
+          <p>A practical developer profile focused on useful products, modern engineering workflows and responsible security research.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>I'm a <strong>BCA student at Patan Multiple Campus</strong>, Lalitpur, Nepal. I build full-stack web applications and explore the security landscape around them.</p>
+            <p>My development work spans <strong>React, Next.js, JavaScript, PHP/MySQL, Python, Django REST Framework and PostgreSQL</strong>.</p>
+            <p>I currently work as a <strong>Junior Full-Stack Developer at Brown Leaf IT</strong>, where I contribute to the company website, admin workflows and practical business software.</p>
+            <p>My work also includes <strong>Sweet — Multi-Vendor E-Commerce Platform</strong>, a Brown Leaf IT client project built with Django REST Framework and Next.js. Its scope includes seller-aware catalog and order workflows, cart, checkout, inventory, shipment handling and security controls. Cash on Delivery is enabled; online payment gateways are not represented as production-ready.</p>
+            <p>Alongside development, I practice authorized web application security testing through private bug bounty programs. My public bug bounty profile is on Bugcrowd; private program names and report details remain confidential.</p>
+          </div>
+          <div class="info-grid reveal">
+            <div class="info"><small>Location</small><div>Lalitpur, Nepal</div></div>
+            <div class="info"><small>Education</small><div>BCA · Patan Multiple Campus</div></div>
+            <div class="info"><small>Current role</small><div>Junior Full-Stack Developer</div></div>
+            <div class="info"><small>Company</small><div style="color:var(--mint)">Brown Leaf IT</div></div>
+            <div class="info"><small>Experience since</small><div>2026 · BS 2083/04/05</div></div>
+            <div class="info"><small>Bug bounty profile</small><div>Bugcrowd · private programs</div></div>
+            <div class="info"><small>GitHub</small><div>Anurag666-bot</div></div>
+            <div class="info"><small>Email</small><div>anuragkarn56@gmail.com</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="scan-row">
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">// experience</div><h2>Where I've contributed.</h2></div>
+          <p>Professional development, client product engineering, frontend experience and ongoing security research.</p>
+        </div>
+        <div class="cards-2">
+          <article class="card reveal">
+            <div class="card-top"><h3 class="card-title">Junior Full-Stack Developer</h3><span class="date">2026 — PRESENT</span></div>
+            <div class="company">Brown Leaf IT · Current</div>
+            <ul class="clean-list">
+              <li>Build and maintain practical, business-focused web applications.</li>
+              <li>Developed the Brown Leaf IT website and contribute across frontend, backend and database functionality.</li>
+              <li>Work on admin modules, content workflows and business software.</li>
+              <li>Apply responsive design, maintainable implementation and secure development practices.</li>
+              <li>Implemented a GitHub Actions deployment workflow with release verification and a rollback path.</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-top"><h3 class="card-title">Client Project · Sweet Marketplace</h3><span class="date">BROWN LEAF IT</span></div>
+            <div class="company">Sweet — Multi-Vendor E-Commerce Platform</div>
+            <ul class="clean-list">
+              <li>Contribute to a modular-monolith marketplace with Django REST Framework and a Next.js / TypeScript frontend.</li>
+              <li>Work across role-based access, seller-scoped permissions, catalog, cart, checkout, inventory and order workflows.</li>
+              <li>Checkout supports multi-seller order splitting and backend-authoritative pricing and inventory handling.</li>
+              <li>Cash on Delivery is enabled; online payment integrations remain unfinished.</li>
+              <li>Mobile applications remain on the roadmap; the audited web repository does not contain Android or iOS source code.</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-top"><h3 class="card-title">Frontend Developer Intern</h3><span class="date">AUG — NOV 2025</span></div>
+            <div class="company">Echo Innovators Pvt. Ltd. · Koteshwor, Kathmandu</div>
+            <ul class="clean-list">
+              <li>Built and refined UI components with HTML, CSS, JavaScript, Bootstrap and React.</li>
+              <li>Contributed to frontend implementation and performance improvements.</li>
+              <li>Collaborated with the team to deliver client-facing application work.</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-top"><h3 class="card-title">Independent Security Research</h3><span class="date">ONGOING</span></div>
+            <div class="company">Bug bounty · Web application security</div>
+            <ul class="clean-list">
+              <li>Submitted 10+ security reports through private bug bounty programs; program names and report details are kept confidential.</li>
+              <li>Maintain a public Bugcrowd profile while respecting private-program disclosure requirements.</li>
+              <li>Practice authorized reconnaissance, vulnerability validation and responsible disclosure.</li>
+              <li>Use Burp Suite, Nuclei, FFUF, Subfinder, Amass, HTTPX and Katana.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
 
-              <span>
-                Django / DRF
-              </span>
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">// technology stack</div><h2>Tools I work with.</h2></div>
+          <p>Grouped by how I use them when building, integrating and testing applications. This is a working-tool list, not a claim of equal proficiency.</p>
+        </div>
+        <div class="skills-grid reveal">
+          <div class="skill-card"><h3>Languages</h3><div class="tags"><span class="tag">Python</span><span class="tag">PHP</span><span class="tag">Java</span><span class="tag">C</span><span class="tag">JavaScript</span></div></div>
+          <div class="skill-card"><h3>Frontend</h3><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Bootstrap</span><span class="tag tag-highlight">React</span><span class="tag tag-highlight">Next.js</span><span class="tag">Tailwind CSS</span></div></div>
+          <div class="skill-card"><h3>Backend & data</h3><div class="tags"><span class="tag">Node.js</span><span class="tag tag-highlight">Django</span><span class="tag tag-highlight">Django REST Framework</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span></div></div>
+          <div class="skill-card"><h3>Engineering</h3><div class="tags"><span class="tag">REST APIs</span><span class="tag">OOP</span><span class="tag">DSA</span><span class="tag">RBAC</span><span class="tag">Transactions</span><span class="tag">Idempotency</span><span class="tag">Linux</span></div></div>
+          <div class="skill-card"><h3>Security & tooling</h3><div class="tags"><span class="tag tag-highlight">Burp Suite</span><span class="tag">Nuclei</span><span class="tag">FFUF</span><span class="tag">Subfinder</span><span class="tag">Amass</span><span class="tag">HTTPX</span><span class="tag">Katana</span><span class="tag">OWASP</span></div></div>
+        </div>
+      </div>
+    </section>
 
-              <span class="ok">
-                ✓ active
-              </span>
+    <section class="section section-border" id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">// selected work</div><h2>Things I've built.</h2></div>
+          <p>Selected professional and personal work across full-stack platforms, business software, PHP/MySQL and Python.</p>
+        </div>
+        <div class="project-toolbar reveal">
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">ALL</button>
+            <button class="filter" type="button" data-filter="fullstack" aria-pressed="false">FULL-STACK</button>
+            <button class="filter" type="button" data-filter="php" aria-pressed="false">PHP / MYSQL</button>
+            <button class="filter" type="button" data-filter="js" aria-pressed="false">JS / NEXT</button>
+            <button class="filter" type="button" data-filter="python" aria-pressed="false">PYTHON</button>
+          </div>
+          <a class="repo-link" href="https://github.com/Anurag666-bot?tab=repositories" target="_blank" rel="noopener noreferrer">All GitHub repositories ↗</a>
+        </div>
+        <div class="projects-grid" id="projects-grid">
+          <article class="card project-card reveal" data-cat="fullstack">
+            <div class="project-heading"><span class="project-icon">🌐</span><div><h3>Brown Leaf IT Website</h3><small>PROFESSIONAL WORK · BROWN LEAF IT</small></div><a class="project-out" href="https://brownleafit.com" target="_blank" rel="noopener noreferrer" aria-label="Visit Brown Leaf IT website">↗</a></div>
+            <p>Professional development work on the company website, its content-managed admin area and the application's delivery workflow.</p>
+            <ul class="clean-list"><li>Built and maintained the website and admin experience.</li><li>Implemented modules for services, blog, portfolio, testimonials, team, FAQ, clients and leads.</li><li>Added team-member photo upload support.</li><li>Implemented a GitHub Actions CI/CD workflow with automated build, secure deployment, health checks and rollback handling.</li></ul>
+            <div class="tags"><span class="tag tag-highlight">Next.js</span><span class="tag">Full-Stack</span><span class="tag">Admin CMS</span><span class="tag">CI/CD</span></div>
+          </article>
+          <article class="card project-card reveal" data-cat="fullstack">
+            <div class="project-heading"><span class="project-icon">🛒</span><div><h3>Sweet Marketplace</h3><small>BROWN LEAF IT CLIENT PROJECT</small></div></div>
+            <p>A multi-vendor marketplace built with Django REST Framework and Next.js, with seller-aware commerce and order workflows.</p>
+            <ul class="clean-list"><li>Role-based access and seller-scoped permissions.</li><li>Catalog, cart, checkout, inventory and order workflows.</li><li>Multi-seller order splitting and shipment management.</li><li>Cash on Delivery enabled; online gateways unfinished.</li></ul>
+            <div class="tags"><span class="tag tag-highlight">Django</span><span class="tag">DRF</span><span class="tag tag-highlight">Next.js</span><span class="tag">PostgreSQL</span><span class="tag">RBAC</span></div>
+          </article>
+          <article class="card project-card reveal" data-cat="fullstack">
+            <div class="project-heading"><span class="project-icon">🧾</span><div><h3>Billing Software</h3><small>BUSINESS SOFTWARE</small></div></div>
+            <p>Business-oriented billing software developed to support practical billing workflows and day-to-day operations.</p>
+            <ul class="clean-list"><li>Implemented core billing workflows.</li><li>Designed around practical business requirements.</li><li>Focused on usability and maintainable application design.</li></ul>
+            <div class="tags"><span class="tag">Business software</span><span class="tag">Billing</span></div>
+          </article>
+          <article class="card project-card reveal" data-cat="js">
+            <div class="project-heading"><span class="project-icon">🛍️</span><div><h3>Ecommerce Platform</h3><small>JAVASCRIPT · NEXT.JS</small></div><a class="project-out" href="https://github.com/Anurag666-bot/ecommerce-platform" target="_blank" rel="noopener noreferrer" aria-label="View Ecommerce Platform repository">↗</a></div>
+            <p>Full-stack ecommerce application with authentication, product management, cart, orders and admin features.</p>
+            <ul class="clean-list"><li>Product search, cart and checkout flow.</li><li>Admin product management and reviews.</li><li>Authentication with MongoDB/Mongoose.</li></ul>
+            <div class="tags"><span class="tag tag-highlight">Next.js</span><span class="tag">React</span><span class="tag">Tailwind</span><span class="tag">MongoDB</span></div>
+          </article>
+          <article class="card project-card reveal" data-cat="php">
+            <div class="project-heading"><span class="project-icon">🗳️</span><div><h3>Online Voting System</h3><small>PHP · MYSQL</small></div><a class="project-out" href="https://github.com/Anurag666-bot/online-voting-system" target="_blank" rel="noopener noreferrer" aria-label="View Online Voting System repository">↗</a></div>
+            <p>Web-based voting platform with voter authentication, election administration and results workflows.</p>
+            <ul class="clean-list"><li>Candidate, position and election management.</li><li>Vote counting and results.</li><li>Administrative dashboard.</li></ul>
+            <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Bootstrap</span><span class="tag">jQuery</span></div>
+          </article>
+          <article class="card project-card reveal" data-cat="python">
+            <div class="project-heading"><span class="project-icon">🤖</span><div><h3>AI Avatar Content Pipeline</h3><small>PYTHON · FASTAPI</small></div><a class="project-out" href="https://github.com/Anurag666-bot/content-creation-system" target="_blank" rel="noopener noreferrer" aria-label="View AI Avatar Content Pipeline repository">↗</a></div>
+            <p>Content pipeline exploring text-to-speech and animated talking-avatar generation.</p>
+            <ul class="clean-list"><li>Text-to-speech integration.</li><li>Facial animation and lip-sync workflow.</li><li>FastAPI endpoints and progress updates.</li></ul>
+            <div class="tags"><span class="tag tag-highlight">Python</span><span class="tag">FastAPI</span><span class="tag">Generative tooling</span></div>
+          </article>
+          <article class="card project-card reveal" data-cat="php">
+            <div class="project-heading"><span class="project-icon">🚆</span><div><h3>Railway Management System</h3><small>PHP · MYSQL</small></div><a class="project-out" href="https://github.com/Anurag666-bot/railway-ticket-booking-system" target="_blank" rel="noopener noreferrer" aria-label="View Railway Management repository">↗</a></div>
+            <p>Railway booking and management platform with CRUD workflows and relational database design.</p>
+            <ul class="clean-list"><li>Train, schedule and passenger management.</li><li>Relational MySQL data model.</li><li>Admin CRUD workflows.</li></ul>
+            <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div>
+          </article>
+          <article class="card project-card reveal" data-cat="php">
+            <div class="project-heading"><span class="project-icon">🍔</span><div><h3>Online Food Ordering</h3><small>PHP · MYSQL</small></div><a class="project-out" href="https://github.com/Anurag666-bot/online-food-ordering-system" target="_blank" rel="noopener noreferrer" aria-label="View Online Food Ordering repository">↗</a></div>
+            <p>Food ordering platform with restaurant and menu management and order-tracking workflows.</p>
+            <ul class="clean-list"><li>Restaurant and menu management.</li><li>Order tracking workflow.</li><li>Customer and admin interfaces.</li></ul>
+            <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div>
+          </article>
+          <article class="card project-card reveal" data-cat="js">
+            <div class="project-heading"><span class="project-icon">🎓</span><div><h3>College Management System</h3><small>HTML · CSS · JAVASCRIPT</small></div><a class="project-out" href="https://github.com/Anurag666-bot/college-management-system" target="_blank" rel="noopener noreferrer" aria-label="View College Management repository">↗</a></div>
+            <p>Web-based system concept for student records, courses and administrative workflows.</p>
+            <ul class="clean-list"><li>Student and course records.</li><li>Admin and staff interfaces.</li><li>Responsive frontend.</li></ul>
+            <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+          </article>
+        </div>
+        <p id="filter-status" class="sr-only" aria-live="polite"></p>
+      </div>
+    </section>
 
+    <section class="section" id="delivery">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">// production engineering · case study</div><h2>From code to production.<br>Automatically and safely.</h2></div>
+          <p class="delivery-intro">A practical CI/CD implementation demonstrating automated builds, secure deployment, production verification and release recovery.</p>
+        </div>
+        <div class="delivery-overview">
+          <article class="delivery-panel reveal">
+            <div class="delivery-label">Project · Brown Leaf IT</div>
+            <h3>Production CI/CD Pipeline</h3>
+            <p>Designed and implemented a GitHub Actions workflow to deliver application updates from source control to a live production environment. The workflow builds the application in CI, prepares runtime artifacts, securely transfers the release, activates it and verifies application health.</p>
+            <p>The implementation includes a recovery path for deployment failures and keeps production configuration separate from local development.</p>
+            <div class="tags"><span class="tag tag-highlight">GitHub Actions</span><span class="tag">Git</span><span class="tag">YAML</span><span class="tag">Bash</span><span class="tag">SSH / SCP</span><span class="tag">Node.js</span><span class="tag">Next.js</span><span class="tag">HTTP checks</span></div>
+          </article>
+          <article class="delivery-panel reveal">
+            <div class="delivery-label">Production verification</div>
+            <h3>Verified after deployment</h3>
+            <p>These checks were recorded after a successful production deployment on 29 December 2026. They are historical results from that deployment, not a continuous uptime guarantee.</p>
+            <div class="verification" aria-label="Historical deployment verification results">
+              <div class="verify-item"><span>Homepage</span><strong>HTTP 200</strong></div>
+              <div class="verify-item"><span>Admin route</span><strong>200 / redirect</strong></div>
+              <div class="verify-item"><span>Services & blog</span><strong>HTTP 200</strong></div>
+              <div class="verify-item"><span>Health check</span><strong>HTTP 200 OK</strong></div>
             </div>
+            <div style="margin-top:19px"><a class="button button-primary" href="https://brownleafit.com" target="_blank" rel="noopener noreferrer">Visit live website ↗</a></div>
+          </article>
+        </div>
+        <article class="delivery-panel reveal" style="margin-top:14px">
+          <div class="delivery-label">// delivery lifecycle</div>
+          <h3>Six stages from commit to verification</h3>
+          <div class="pipeline">
+            <div class="pipeline-step"><b>01</b><strong>Source change</strong><span>Push to the deployment branch or start a manual workflow.</span></div>
+            <div class="pipeline-step"><b>02</b><strong>CI build</strong><span>Install reproducible dependencies, generate required clients and build.</span></div>
+            <div class="pipeline-step"><b>03</b><strong>Artifact</strong><span>Package the compiled output and required runtime files.</span></div>
+            <div class="pipeline-step"><b>04</b><strong>Secure transfer</strong><span>Use SSH/SCP to deliver the release to a unique staging location.</span></div>
+            <div class="pipeline-step"><b>05</b><strong>Release activation</strong><span>Back up the current release, activate the new build and restart.</span></div>
+            <div class="pipeline-step"><b>06</b><strong>Verify / recover</strong><span>Run HTTP health checks and use the rollback path if checks fail.</span></div>
+          </div>
+        </article>
+        <div class="delivery-lower">
+          <article class="delivery-panel reveal">
+            <div class="delivery-label">// implementation</div><h3>What I engineered</h3>
+            <ul class="delivery-list">
+              <li>GitHub Actions workflow triggered by source changes and manual dispatch.</li>
+              <li>Reproducible dependency installation using <code>npm ci</code>.</li>
+              <li>Production build and artifact preparation in a CI runner.</li>
+              <li>Secure SSH/SCP transfer to a staged release location.</li>
+              <li>Release activation, application restart and post-deployment health checks.</li>
+              <li>Failure handling with a rollback path to the previous release.</li>
+            </ul>
+          </article>
+          <article class="delivery-panel reveal">
+            <div class="delivery-label">// operational safety</div><h3>What the workflow protects</h3>
+            <ul class="delivery-list">
+              <li>Keeps production environment configuration separate from local development.</li>
+              <li>Preserves persistent uploads and server-managed dependencies.</li>
+              <li>Backs up relevant release assets before activation.</li>
+              <li>Avoids building the application on the production host.</li>
+              <li>Does not automatically run database migrations or seed scripts.</li>
+              <li>Avoids destructive synchronization of the application directory.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="note reveal"><strong>Engineering scope:</strong> This is a working small-production deployment pipeline with artifact-based delivery, health verification and rollback handling. It is not presented as a zero-downtime or enterprise-scale platform.</p>
+      </div>
+    </section>
 
-
-            <div class="scan-row">
-
-              <span>
-                Next.js
-              </span>
-
-              <span class="ok">
-                ✓ active
-              </span>
-
+    <section class="section section-border" id="security">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">// security</div><h2>Think like a builder.<br>Test like an attacker.</h2></div>
+          <p>Bug bounty and application-security work that complements my development background.</p>
+        </div>
+        <div class="security-grid">
+          <article class="security-feature reveal">
+            <div class="delivery-label">Bug bounty practice</div>
+            <h3>10+ security reports submitted</h3>
+            <p>Submitted more than 10 security reports through private bug bounty programs, gaining hands-on experience with web reconnaissance, vulnerability assessment, web application testing and security tooling. Private program names, report details and non-public findings are not disclosed.</p>
+            <div class="security-stats">
+              <div class="security-stat"><strong>6</strong><span>vulnerabilities found</span></div>
+              <div class="security-stat"><strong>3</strong><span>web app targets</span></div>
+              <div class="security-stat"><strong>4</strong><span>server misconfigurations</span></div>
+              <div class="security-stat"><strong>2</strong><span>sensitive data findings</span></div>
             </div>
-
-
-            <div class="scan-row">
-
-              <span>
-                PostgreSQL
-              </span>
-
-              <span class="ok">
-                ✓ active
-              </span>
-
+            <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px">
+              <a class="button button-primary" href="https://bugcrowd.com/h/Anurag_1225" target="_blank" rel="noopener noreferrer">View Bugcrowd profile ↗</a>
             </div>
-
-
-            <div class="scan-row">
-
-              <span>
-                security tooling
-              </span>
-
-              <span class="ok">
-                ✓ active
-              </span>
-
-            </div>
-
-
-          </div>
-
-
-          <div style="margin-top:16px">
-
-            <span class="prompt">
-              anurag@dev
-            </span>:
-
-            <span class="cyan">
-              ~
-            </span>$
-
-            <span class="cmd">
-              ./build-next
-            </span>
-
-            <span class="cyan">
-              _
-            </span>
-
-          </div>
-
-
+          </article>
+          <article class="security-detail reveal">
+            <div class="delivery-label">Tooling</div>
+            <h3 style="font-size:1.1rem;margin:0 0 10px">Tools and practices</h3>
+            <div class="detail-row"><strong>Burp Suite</strong><span>Web testing</span></div>
+            <div class="detail-row"><strong>Nuclei</strong><span>Automation</span></div>
+            <div class="detail-row"><strong>Recon stack</strong><span>Discovery and reconnaissance</span></div>
+            <div class="detail-row"><strong>Secure coding</strong><span>OWASP mindset</span></div>
+          </article>
         </div>
-
+        <p class="muted reveal" style="font-size:.72rem;margin-top:13px">The report total is an aggregate of private-program submissions, not a count of accepted vulnerabilities. Public profile metrics may differ. No private program names, targets, report titles or vulnerability details are disclosed.</p>
       </div>
+    </section>
 
-    </div>
-
-  </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     ABOUT
-========================================================= -->
-
-<section
-  class="about"
-  id="about"
->
-
-  <div class="container">
-
-
-    <div class="section-head reveal">
-
-      <div>
-
-        <div class="eyebrow">
-          // about
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="eyebrow">// contact</div>
+          <h2>Have something worth building?</h2>
+          <p>I'm working as a Junior Full-Stack Developer at Brown Leaf IT and am open to selected development opportunities, collaboration and security-focused learning.</p>
+          <div class="contact-actions">
+            <a class="button button-primary" href="mailto:anuragkarn56@gmail.com">anuragkarn56@gmail.com ↗</a>
+            <a class="button button-quiet" href="https://github.com/Anurag666-bot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="button button-quiet" href="https://bugcrowd.com/h/Anurag_1225" target="_blank" rel="noopener noreferrer">Bugcrowd ↗</a>
+          </div>
         </div>
-
-        <h2>
-          Build. Break. Improve.
-        </h2>
-
       </div>
-
-
-      <p>
-
-        A developer profile focused on practical
-        products, modern stacks and learning security
-        through hands-on work.
-
-      </p>
-
-    </div>
-
-
-
-    <div class="about-grid">
-
-
-      <div class="about-copy reveal">
-
-
-        <p>
-
-          I'm a
-          <strong>
-            BCA student at Patan Multiple Campus
-          </strong>,
-          Lalitpur, Nepal. I build full-stack web
-          applications and explore the security
-          landscape around them.
-
-        </p>
-
-
-        <p>
-
-          I work across
-          <strong>PHP/MySQL</strong>,
-          <strong>React</strong>,
-          <strong>Next.js</strong>,
-          <strong>Python</strong>,
-          <strong>Django REST Framework</strong>
-          and
-          <strong>PostgreSQL</strong>.
-
-        </p>
-
-
-        <p>
-
-          I currently work as a
-          <strong>
-            Junior Full-Stack Developer at Brown Leaf IT
-          </strong>
-          since
-          <strong>
-            2083/04/05
-          </strong>,
-          where I work on practical web applications
-          and business-focused software.
-
-        </p>
-
-
-        <p>
-
-          I built
-          <strong>
-            Brownleafit.com from scratch
-          </strong>
-          and also developed
-          <strong>
-            billing software
-          </strong>
-          for practical business use.
-
-        </p>
-
-
-        <p>
-
-          One of my major assignments at
-          <strong>Brown Leaf IT</strong> is
-          <strong>Sweet — Multi-Vendor E-Commerce Platform</strong>,
-          a client project built with Django REST Framework,
-          Next.js and PostgreSQL. It includes multi-vendor
-          catalog and seller-scoped backend capabilities,
-          cart, checkout, inventory, order splitting,
-          shipment workflows and audit/security controls.
-          Cash on Delivery is enabled; online gateway
-          integrations remain unfinished and are not
-          represented as production-ready.
-
-        </p>
-
-
-        <p>
-
-          Outside development, I practice bug bounty
-          research, web reconnaissance and application
-          security using tools such as Burp Suite, Nuclei,
-          FFUF, Subfinder, Amass, HTTPX and Katana.
-
-        </p>
-
-
-      </div>
-
-
-
-      <div class="info-grid reveal">
-
-
-        <div class="info">
-
-          <small>
-            location
-          </small>
-
-          <div>
-            Lalitpur, Nepal
-          </div>
-
-        </div>
-
-
-        <div class="info">
-
-          <small>
-            degree
-          </small>
-
-          <div>
-            BCA · Patan Multiple Campus
-          </div>
-
-        </div>
-
-
-        <div class="info">
-
-          <small>
-            current role
-          </small>
-
-          <div>
-            Junior Full-Stack Developer
-          </div>
-
-        </div>
-
-
-        <div class="info">
-
-          <small>
-            company
-          </small>
-
-          <div style="color:var(--green)">
-            ● Brown Leaf IT
-          </div>
-
-        </div>
-
-
-        <div class="info">
-
-          <small>
-            since
-          </small>
-
-          <div>
-            2083/04/05
-          </div>
-
-        </div>
-
-
-        <div class="info">
-
-          <small>
-            focus
-          </small>
-
-          <div>
-            Full-Stack + Security
-          </div>
-
-        </div>
-
-
-        <div class="info">
-
-          <small>
-            github
-          </small>
-
-          <div>
-            Anurag666-bot
-          </div>
-
-        </div>
-
-
-        <div class="info">
-
-          <small>
-            email
-          </small>
-
-          <div>
-            anuragkarn56@gmail.com
-          </div>
-
-        </div>
-
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     EXPERIENCE
-========================================================= -->
-
-<section id="experience">
-
-  <div class="container">
-
-
-    <div class="section-head reveal">
-
-      <div>
-
-        <div class="eyebrow">
-          // experience
-        </div>
-
-        <h2>
-          Where I've shipped.
-        </h2>
-
-      </div>
-
-
-      <p>
-
-        From professional full-stack development
-        to business software, e-commerce engineering
-        and security-focused application development.
-
-      </p>
-
-    </div>
-
-
-
-    <div class="experience">
-
-
-      <!-- CURRENT BROWNLEAFIT -->
-
-      <article class="card reveal">
-
-
-        <div class="exp-top">
-
-          <div class="exp-title">
-            Full-Stack Developer
-          </div>
-
-          <div class="date">
-            SINCE 2083/04/05
-          </div>
-
-        </div>
-
-
-        <div class="company">
-
-          Brown Leaf IT · Current
-
-        </div>
-
-
-        <ul class="list">
-
-
-          <li>
-
-            Working as a Junior Full-Stack Developer,
-            building and maintaining practical
-            business-focused web applications.
-
-          </li>
-
-
-          <li>
-
-            Developed Brownleafit.com from scratch,
-            working across frontend, backend,
-            database and application functionality.
-
-          </li>
-
-
-          <li>
-
-            Developing business software and
-            implementing real-world application
-            workflows based on requirements.
-
-          </li>
-
-
-          <li>
-
-            Working across modern web technologies
-            while focusing on maintainable, responsive
-            and secure application design.
-
-          </li>
-
-
-          <li>
-
-            Applying authentication, authorization,
-            secure coding and application-security
-            practices during development.
-
-          </li>
-
-
-        </ul>
-
-      </article>
-
-
-
-      <!-- SWEET CLIENT PROJECT — PART OF BROWN LEAF IT ROLE -->
-
-      <article class="card reveal">
-        <div class="exp-top">
-          <div class="exp-title">Client Project: Sweet Marketplace</div>
-          <div class="date">BROWN LEAF IT</div>
-        </div>
-
-        <div class="company">
-          Sweet — Multi-Vendor E-Commerce Platform · Client project developed at Brown Leaf IT
-        </div>
-
-        <ul class="list">
-          <li>
-            Contributing to a modular-monolith marketplace with a Django REST Framework
-            backend and a Next.js / TypeScript frontend.
-          </li>
-          <li>
-            Working across role-based access, seller-scoped permissions, catalog,
-            cart, checkout, inventory and order workflows.
-          </li>
-          <li>
-            The checkout flow supports multi-seller order splitting and backend-authoritative
-            pricing and inventory handling.
-          </li>
-          <li>
-            Cash on Delivery is the enabled payment method; eSewa, Khalti and Paytm
-            provider implementations are placeholders and are not verified end-to-end.
-          </li>
-          <li>
-            Mobile apps are part of the product roadmap; Android and iOS source code
-            is not present in the audited web repository.
-          </li>
-        </ul>
-      </article>
-
-
-      <!-- PREVIOUS INTERNSHIP -->
-
-      <article class="card reveal">
-
-
-        <div class="exp-top">
-
-          <div class="exp-title">
-            Frontend Developer Intern
-          </div>
-
-          <div class="date">
-            AUG — NOV 2025
-          </div>
-
-        </div>
-
-
-        <div class="company">
-
-          Echo Innovators Pvt. Ltd.
-          · Koteshwor, Kathmandu
-
-        </div>
-
-
-        <ul class="list">
-
-
-          <li>
-
-            Built and optimized UI components with
-            HTML, CSS, JavaScript, Bootstrap and React.js.
-
-          </li>
-
-
-          <li>
-
-            Contributed to UI development and performance
-            optimization across client-facing applications.
-
-          </li>
-
-
-          <li>
-
-            Worked with cross-team communication and
-            consistent delivery throughout the engagement.
-
-          </li>
-
-
-        </ul>
-
-      </article>
-
-
-
-      <!-- SECURITY -->
-
-      <article class="card reveal">
-
-
-        <div class="exp-top">
-
-          <div class="exp-title">
-            Security Research
-          </div>
-
-          <div class="date">
-            ONGOING
-          </div>
-
-        </div>
-
-
-        <div class="company">
-
-          Bug Bounty · Web Application Security
-
-        </div>
-
-
-        <ul class="list">
-
-
-          <li>
-
-            Practice web reconnaissance and vulnerability
-            discovery against authorized targets.
-
-          </li>
-
-
-          <li>
-
-            Use Burp Suite, Nuclei, FFUF, Subfinder,
-            Amass, HTTPX and Katana.
-
-          </li>
-
-
-          <li>
-
-            Apply OWASP concepts and security testing
-            knowledge to development projects.
-
-          </li>
-
-
-        </ul>
-
-      </article>
-
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     SKILLS
-========================================================= -->
-
-<section id="skills">
-
-  <div class="container">
-
-
-    <div class="section-head reveal">
-
-      <div>
-
-        <div class="eyebrow">
-          // stack
-        </div>
-
-        <h2>
-          Tools I work with.
-        </h2>
-
-      </div>
-
-
-      <p>
-
-        Grouped by the way I use them while building,
-        securing and testing applications.
-
-      </p>
-
-    </div>
-
-
-
-    <div class="skills reveal">
-
-
-      <div class="skill">
-
-        <b>
-          Languages
-        </b>
-
-        <div class="tags">
-
-          <span class="tag">
-            Python
-          </span>
-
-          <span class="tag">
-            PHP
-          </span>
-
-          <span class="tag">
-            Java
-          </span>
-
-          <span class="tag">
-            C
-          </span>
-
-          <span class="tag">
-            JavaScript
-          </span>
-
-        </div>
-
-      </div>
-
-
-
-      <div class="skill">
-
-        <b>
-          Frontend
-        </b>
-
-        <div class="tags">
-
-          <span class="tag">
-            HTML5
-          </span>
-
-          <span class="tag">
-            CSS3
-          </span>
-
-          <span class="tag">
-            Bootstrap
-          </span>
-
-          <span class="tag accent">
-            React
-          </span>
-
-          <span class="tag accent">
-            Next.js
-          </span>
-
-          <span class="tag accent">
-            Tailwind
-          </span>
-
-        </div>
-
-      </div>
-
-
-
-      <div class="skill">
-
-        <b>
-          Backend / DB
-        </b>
-
-        <div class="tags">
-
-          <span class="tag">
-            PHP
-          </span>
-
-          <span class="tag">
-            MySQL
-          </span>
-
-          <span class="tag accent">
-            Node.js
-          </span>
-
-          <span class="tag accent">
-            MongoDB
-          </span>
-
-          <span class="tag accent">
-            Django
-          </span>
-
-          <span class="tag accent">
-            DRF
-          </span>
-
-          <span class="tag accent">
-            PostgreSQL
-          </span>
-
-          <span class="tag">
-            Linux
-          </span>
-
-        </div>
-
-      </div>
-
-
-
-      <div class="skill">
-
-        <b>
-          Architecture
-        </b>
-
-        <div class="tags">
-
-          <span class="tag">
-            OOP
-          </span>
-
-          <span class="tag">
-            DSA
-          </span>
-
-          <span class="tag accent">
-            REST APIs
-          </span>
-
-          <span class="tag accent">
-            RBAC
-          </span>
-
-          <span class="tag accent">
-            Opaque Token Auth
-          </span>
-
-          <span class="tag accent">
-            Transactions
-          </span>
-
-          <span class="tag accent">
-            Idempotency
-          </span>
-
-        </div>
-
-      </div>
-
-
-
-      <div class="skill">
-
-        <b>
-          Security
-        </b>
-
-        <div class="tags">
-
-          <span class="tag accent">
-            Burp Suite
-          </span>
-
-          <span class="tag accent">
-            Nuclei
-          </span>
-
-          <span class="tag accent">
-            FFUF
-          </span>
-
-          <span class="tag accent">
-            Subfinder
-          </span>
-
-          <span class="tag accent">
-            Amass
-          </span>
-
-          <span class="tag accent">
-            HTTPX
-          </span>
-
-          <span class="tag accent">
-            Katana
-          </span>
-
-          <span class="tag accent">
-            OWASP
-          </span>
-
-        </div>
-
-      </div>
-
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     PROJECTS
-========================================================= -->
-
-<section id="projects">
-
-  <div class="container">
-
-
-    <div class="section-head reveal">
-
-      <div>
-
-        <div class="eyebrow">
-          // selected work
-        </div>
-
-        <h2>
-          Things I've built.
-        </h2>
-
-      </div>
-
-
-      <p>
-
-        Selected work across professional development,
-        business software, full-stack platforms,
-        PHP/MySQL, Next.js, Django and Python.
-
-      </p>
-
-    </div>
-
-
-
-    <div class="projects-toolbar">
-
-
-      <div class="filters">
-
-
-        <button
-          class="filter active"
-          data-filter="all"
-          type="button"
-          aria-pressed="true"
-        >
-          ALL
-        </button>
-
-
-        <button
-          class="filter"
-          data-filter="fullstack"
-          type="button"
-          aria-pressed="false"
-        >
-          FULL-STACK
-        </button>
-
-
-        <button
-          class="filter"
-          data-filter="php"
-          type="button"
-          aria-pressed="false"
-        >
-          PHP / MYSQL
-        </button>
-
-
-        <button
-          class="filter"
-          data-filter="js"
-          type="button"
-          aria-pressed="false"
-        >
-          JS / NEXT
-        </button>
-
-
-        <button
-          class="filter"
-          data-filter="python"
-          type="button"
-          aria-pressed="false"
-        >
-          PYTHON
-        </button>
-
-
-      </div>
-
-
-      <a
-        class="github"
-        href="https://github.com/Anurag666-bot?tab=repositories"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        github.com/Anurag666-bot ↗
-      </a>
-
-
-    </div>
-
-
-
-    <div class="projects">
-
-
-      <!-- ===================================================
-           BROWNLEAFIT
-      ==================================================== -->
-
-      <article
-        class="project card reveal"
-        data-cat="fullstack"
-      >
-
-
-        <div class="project-top">
-
-
-          <div class="project-icon">
-            🌐
-          </div>
-
-
-          <div>
-
-            <h3>
-              Brown Leaf IT website
-            </h3>
-
-            <small>
-              Current Role · Brown Leaf IT
-            </small>
-
-          </div>
-
-
-          <a
-            class="project-link"
-            href="https://brownleafit.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open Brown Leaf IT website"
-          >
-            ↗
-          </a>
-
-
-        </div>
-
-
-        <p>
-
-          Professional development work at Brown Leaf IT, including
-          the company website, its content-managed admin area and
-          deployment automation for the Next.js application.
-
-        </p>
-
-
-        <ul class="list">
-
-
-          <li>
-            Junior Full-Stack Developer since 2083/04/05
-          </li>
-
-
-          <li>
-            Built Brownleafit.com from scratch
-          </li>
-
-
-          <li>
-            Developing practical business software
-          </li>
-
-
-          <li>
-            Working across frontend, backend and database layers
-          </li>
-
-
-          <li>
-            Built admin modules for services, blog, portfolio, testimonials,
-            team, FAQ, clients and leads; added team-member photo uploads
-          </li>
-
-          <li>
-            Set up GitHub Actions CI/CD to build and deploy to cPanel over SSH,
-            with staged releases, health checks and rollback handling
-          </li>
-
-          <li>
-            Verified a successful production deployment and health checks;
-            deployment is not described as zero-downtime
-          </li>
-
-          <li>
-            Applying responsive and secure development practices
-          </li>
-
-
-        </ul>
-
-
-        <div class="tags">
-
-
-          <span class="tag accent">
-            Full-Stack
-          </span>
-
-
-          <span class="tag accent">
-            Web Development
-          </span>
-
-
-          <span class="tag">
-            Business Software
-          </span>
-
-
-          <span class="tag">
-            Security
-          </span>
-
-          <span class="tag accent">
-            Client Project
-          </span>
-
-          <span class="tag">
-            COD Enabled
-          </span>
-
-
-        </div>
-
-
-      </article>
-
-
-
-      <!-- ===================================================
-           SWEET
-      ==================================================== -->
-
-      <article
-        class="project card reveal"
-        data-cat="fullstack"
-      >
-
-
-        <div class="project-top">
-
-
-          <div class="project-icon">
-            🛒
-          </div>
-
-
-          <div>
-
-            <h3>
-              Sweet — Multi-Vendor E-Commerce
-            </h3>
-
-            <small>
-              Brown Leaf IT Client Project · Django REST Framework · Next.js
-            </small>
-
-          </div>
-
-
-        </div>
-
-
-        <p>
-
-          Client project for Brown Leaf IT: a modular-monolith
-          multi-vendor marketplace with a Django REST Framework
-          backend and a Next.js frontend.
-
-        </p>
-
-
-        <ul class="list">
-
-
-          <li>
-            RBAC and secure authentication
-          </li>
-
-
-          <li>
-            Transaction-safe checkout and inventory reservations
-          </li>
-
-
-          <li>
-            Payment lifecycle foundations; COD enabled, online gateways unfinished
-          </li>
-
-
-          <li>
-            Order lifecycle and shipment management
-          </li>
-
-
-          <li>
-            Secure uploads, rate limiting and audit logging
-          </li>
-
-
-        </ul>
-
-
-        <div class="tags">
-
-
-          <span class="tag accent">
-            Django
-          </span>
-
-          <span class="tag accent">
-            DRF
-          </span>
-
-          <span class="tag accent">
-            Next.js
-          </span>
-
-          <span class="tag accent">
-            PostgreSQL
-          </span>
-
-          <span class="tag">
-            RBAC
-          </span>
-
-          <span class="tag">
-            Security
-          </span>
-
-
-        </div>
-
-
-      </article>
-
-
-
-      <!-- ===================================================
-           BILLING
-      ==================================================== -->
-
-      <article
-        class="project card reveal"
-        data-cat="fullstack"
-      >
-
-
-        <div class="project-top">
-
-
-          <div class="project-icon">
-            🧾
-          </div>
-
-
-          <div>
-
-            <h3>
-              Billing Software
-            </h3>
-
-            <small>
-              Business Software · Billing
-            </small>
-
-          </div>
-
-
-        </div>
-
-
-        <p>
-
-          Business-oriented billing software developed
-          to support practical billing workflows and
-          day-to-day business operations.
-
-        </p>
-
-
-        <ul class="list">
-
-
-          <li>
-            Developed core billing workflows
-          </li>
-
-
-          <li>
-            Built around practical business requirements
-          </li>
-
-
-          <li>
-            Focused on usable and maintainable application design
-          </li>
-
-
-        </ul>
-
-
-        <div class="tags">
-
-
-          <span class="tag accent">
-            Software
-          </span>
-
-          <span class="tag">
-            Billing
-          </span>
-
-          <span class="tag">
-            Business
-          </span>
-
-
-        </div>
-
-
-      </article>
-
-
-
-      <!-- ===================================================
-           ECOMMERCE
-      ==================================================== -->
-
-      <article
-        class="project card reveal"
-        data-cat="js"
-      >
-
-
-        <div class="project-top">
-
-
-          <div class="project-icon">
-            🛍️
-          </div>
-
-
-          <div>
-
-            <h3>
-              Ecommerce Platform
-            </h3>
-
-            <small>
-              JavaScript · Next.js
-            </small>
-
-          </div>
-
-
-          <a
-            class="project-link"
-            href="https://github.com/Anurag666-bot/ecommerce-platform"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open ecommerce platform repository"
-          >
-            ↗
-          </a>
-
-
-        </div>
-
-
-        <p>
-
-          Full-stack ecommerce application with
-          authentication, product management, cart,
-          orders and admin features.
-
-        </p>
-
-
-        <ul class="list">
-
-
-          <li>
-            Product search, cart and checkout flow
-          </li>
-
-
-          <li>
-            Admin product management and reviews
-          </li>
-
-
-          <li>
-            JWT/NextAuth with MongoDB/Mongoose
-          </li>
-
-
-        </ul>
-
-
-        <div class="tags">
-
-
-          <span class="tag accent">
-            Next.js
-          </span>
-
-          <span class="tag accent">
-            React
-          </span>
-
-          <span class="tag">
-            Tailwind
-          </span>
-
-          <span class="tag">
-            MongoDB
-          </span>
-
-
-        </div>
-
-
-      </article>
-
-
-
-      <!-- ===================================================
-           VOTING
-      ==================================================== -->
-
-      <article
-        class="project card reveal"
-        data-cat="php"
-      >
-
-
-        <div class="project-top">
-
-
-          <div class="project-icon">
-            🗳️
-          </div>
-
-
-          <div>
-
-            <h3>
-              Online Voting System
-            </h3>
-
-            <small>
-              PHP · MySQL
-            </small>
-
-          </div>
-
-
-          <a
-            class="project-link"
-            href="https://github.com/Anurag666-bot/online-voting-system"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open online voting repository"
-          >
-            ↗
-          </a>
-
-
-        </div>
-
-
-        <p>
-
-          Web-based voting platform with voter
-          authentication, election administration
-          and results workflows.
-
-        </p>
-
-
-        <ul class="list">
-
-
-          <li>
-            Candidate, position and election management
-          </li>
-
-
-          <li>
-            Vote counting and results
-          </li>
-
-
-          <li>
-            Admin dashboard
-          </li>
-
-
-        </ul>
-
-
-        <div class="tags">
-
-
-          <span class="tag">
-            PHP
-          </span>
-
-          <span class="tag">
-            MySQL
-          </span>
-
-          <span class="tag">
-            Bootstrap
-          </span>
-
-          <span class="tag">
-            jQuery
-          </span>
-
-
-        </div>
-
-
-      </article>
-
-
-
-      <!-- ===================================================
-           AI
-      ==================================================== -->
-
-      <article
-        class="project card reveal"
-        data-cat="python"
-      >
-
-
-        <div class="project-top">
-
-
-          <div class="project-icon">
-            🤖
-          </div>
-
-
-          <div>
-
-            <h3>
-              AI Avatar Content Pipeline
-            </h3>
-
-            <small>
-              Python · FastAPI
-            </small>
-
-          </div>
-
-
-          <a
-            class="project-link"
-            href="https://github.com/Anurag666-bot/content-creation-system"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open AI content pipeline repository"
-          >
-            ↗
-          </a>
-
-
-        </div>
-
-
-        <p>
-
-          AI content pipeline converting text into
-          animated talking-avatar content using
-          TTS and generative tooling.
-
-        </p>
-
-
-        <ul class="list">
-
-
-          <li>
-            Text-to-speech with gTTS
-          </li>
-
-
-          <li>
-            Facial animation and lip-sync
-          </li>
-
-
-          <li>
-            FastAPI REST API with progress updates
-          </li>
-
-
-        </ul>
-
-
-        <div class="tags">
-
-
-          <span class="tag accent">
-            Python
-          </span>
-
-          <span class="tag accent">
-            FastAPI
-          </span>
-
-          <span class="tag">
-            Stable Diffusion
-          </span>
-
-
-        </div>
-
-
-      </article>
-
-
-
-      <!-- ===================================================
-           RAILWAY
-      ==================================================== -->
-
-      <article
-        class="project card reveal"
-        data-cat="php"
-      >
-
-
-        <div class="project-top">
-
-
-          <div class="project-icon">
-            🚂
-          </div>
-
-
-          <div>
-
-            <h3>
-              Railway Management System
-            </h3>
-
-            <small>
-              PHP · MySQL
-            </small>
-
-          </div>
-
-
-          <a
-            class="project-link"
-            href="https://github.com/Anurag666-bot/railway-ticket-booking-system"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open railway management repository"
-          >
-            ↗
-          </a>
-
-
-        </div>
-
-
-        <p>
-
-          Railway booking and management platform
-          with CRUD workflows and relational
-          database design.
-
-        </p>
-
-
-        <ul class="list">
-
-
-          <li>
-            Train, schedule and passenger management
-          </li>
-
-
-          <li>
-            Normalized MySQL architecture
-          </li>
-
-
-          <li>
-            Admin CRUD workflows
-          </li>
-
-
-        </ul>
-
-
-        <div class="tags">
-
-
-          <span class="tag">
-            PHP
-          </span>
-
-          <span class="tag">
-            MySQL
-          </span>
-
-          <span class="tag">
-            JavaScript
-          </span>
-
-
-        </div>
-
-
-      </article>
-
-
-
-      <!-- ===================================================
-           FOOD
-      ==================================================== -->
-
-      <article
-        class="project card reveal"
-        data-cat="php"
-      >
-
-
-        <div class="project-top">
-
-
-          <div class="project-icon">
-            🍔
-          </div>
-
-
-          <div>
-
-            <h3>
-              Online Food Ordering
-            </h3>
-
-            <small>
-              PHP · MySQL
-            </small>
-
-          </div>
-
-
-          <a
-            class="project-link"
-            href="https://github.com/Anurag666-bot/online-food-ordering-system"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open food ordering repository"
-          >
-            ↗
-          </a>
-
-
-        </div>
-
-
-        <p>
-
-          Food ordering and delivery platform with
-          restaurant/menu management and order
-          tracking workflows.
-
-        </p>
-
-
-        <ul class="list">
-
-
-          <li>
-            Restaurant and menu management
-          </li>
-
-
-          <li>
-            Order tracking workflow
-          </li>
-
-
-          <li>
-            Customer and admin interfaces
-          </li>
-
-
-        </ul>
-
-
-        <div class="tags">
-
-
-          <span class="tag">
-            PHP
-          </span>
-
-          <span class="tag">
-            MySQL
-          </span>
-
-          <span class="tag">
-            JavaScript
-          </span>
-
-
-        </div>
-
-
-      </article>
-
-
-
-      <!-- ===================================================
-           COLLEGE
-      ==================================================== -->
-
-      <article
-        class="project card reveal"
-        data-cat="js"
-      >
-
-
-        <div class="project-top">
-
-
-          <div class="project-icon">
-            🎓
-          </div>
-
-
-          <div>
-
-            <h3>
-              College Management System
-            </h3>
-
-            <small>
-              HTML · CSS · JS
-            </small>
-
-          </div>
-
-
-          <a
-            class="project-link"
-            href="https://github.com/Anurag666-bot/college-management-system"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open college management repository"
-          >
-            ↗
-          </a>
-
-
-        </div>
-
-
-        <p>
-
-          Web-based system for student records,
-          courses and administrative workflows.
-
-        </p>
-
-
-        <ul class="list">
-
-
-          <li>
-            Student and course records
-          </li>
-
-
-          <li>
-            Admin and staff interfaces
-          </li>
-
-
-          <li>
-            Responsive frontend
-          </li>
-
-
-        </ul>
-
-
-        <div class="tags">
-
-
-          <span class="tag">
-            HTML5
-          </span>
-
-          <span class="tag">
-            CSS3
-          </span>
-
-          <span class="tag">
-            JavaScript
-          </span>
-
-
-        </div>
-
-
-      </article>
-
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     SECURITY
-========================================================= -->
-
-
-<!-- =========================================================
-     PRODUCTION ENGINEERING CASE STUDY
-========================================================= -->
-<section class="delivery-section" id="delivery">
-  <div class="container">
-    <div class="section-head reveal">
-      <div>
-        <div class="eyebrow">// production engineering · case study</div>
-        <h2>From code to production.<br>Automatically and safely.</h2>
-      </div>
-      <p class="delivery-intro">
-        A practical CI/CD implementation for Brown Leaf IT: build in GitHub Actions,
-        deploy through SSH to cPanel, verify the release, and retain a rollback path.
-      </p>
-    </div>
-
-    <div class="delivery-layout">
-      <article class="card delivery-panel reveal">
-        <div class="delivery-kicker">PROJECT</div>
-        <h3>Brown Leaf IT — GitHub Actions to cPanel</h3>
-        <p>
-          The production application runs on cPanel using CloudLinux Node.js Selector
-          and LiteSpeed/Passenger. Instead of building on the hosting server, the workflow
-          creates the Next.js production build in GitHub Actions and transfers only the
-          required runtime artifacts to the server.
-        </p>
-        <div class="delivery-actions">
-          <a class="btn primary" href="https://brownleafit.com" target="_blank" rel="noopener noreferrer">Visit live website ↗</a>
-          <a class="btn ghost" href="#delivery-flow">View deployment flow ↓</a>
-        </div>
-        <div class="delivery-stats" aria-label="Deployment verification results">
-          <div class="delivery-stat"><span>Production homepage</span><strong>HTTP 200</strong></div>
-          <div class="delivery-stat"><span>Admin route</span><strong>HTTP 200 / login redirect</strong></div>
-          <div class="delivery-stat"><span>Services and blog</span><strong>HTTP 200</strong></div>
-          <div class="delivery-stat"><span>Deploy health endpoint</span><strong>HTTP 200 · OK</strong></div>
-        </div>
-        <p class="delivery-note">
-          Verified after a successful GitHub Actions deployment on 29 Dec 2026.
-          These are historical verification results from that deployment.
-        </p>
-      </article>
-
-      <article class="card delivery-panel reveal" id="delivery-flow">
-        <div class="delivery-kicker">// pipeline implementation</div>
-        <h3>Six stages from commit to verification</h3>
-        <div class="delivery-pipeline">
-          <div class="delivery-step"><b>01</b><strong>Git push</strong><span>main branch</span></div>
-          <div class="delivery-step"><b>02</b><strong>GitHub Actions</strong><span>install · generate · build</span></div>
-          <div class="delivery-step"><b>03</b><strong>Build artifact</strong><span>packaged runtime files</span></div>
-          <div class="delivery-step"><b>04</b><strong>SSH / SCP</strong><span>unique staging release</span></div>
-          <div class="delivery-step"><b>05</b><strong>Activate</strong><span>backup · switch · restart</span></div>
-          <div class="delivery-step"><b>06</b><strong>Health check</strong><span>verify or roll back</span></div>
-        </div>
-        <div class="delivery-kicker">// tools &amp; technologies</div>
-        <div class="tags">
-          <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag accent">GitHub Actions</span>
-          <span class="tag">YAML</span><span class="tag">Linux / Kali</span><span class="tag">Bash / Shell</span>
-          <span class="tag">SSH</span><span class="tag">SCP</span><span class="tag">Node.js</span>
-          <span class="tag">npm</span><span class="tag accent">Next.js</span><span class="tag">Prisma</span>
-          <span class="tag">MariaDB</span><span class="tag">cPanel</span><span class="tag">CloudLinux</span>
-          <span class="tag">Passenger</span><span class="tag">HTTP health checks</span><span class="tag">Rollback strategy</span>
-        </div>
-      </article>
-    </div>
-
-    <div class="delivery-columns">
-      <article class="card reveal">
-        <div class="delivery-kicker">// pipeline implementation</div>
-        <h3>What I engineered</h3>
-        <ul class="delivery-list">
-          <li>Workflow triggers on pushes to <code>main</code> and manual <code>workflow_dispatch</code>.</li>
-          <li>Reproducible dependency installation with <code>npm ci</code>.</li>
-          <li>Prisma client generation and Next.js production build on GitHub-hosted runners.</li>
-          <li>Artifact packaging for the compiled <code>.next</code> output and required runtime files.</li>
-          <li>SSH/SCP transfer to a unique staging/release directory on cPanel.</li>
-          <li>Release activation, Passenger restart through <code>tmp/restart.txt</code> and an HTTP health check.</li>
-          <li>Automatic rollback path if post-deployment verification fails.</li>
-        </ul>
-      </article>
-
-      <article class="card reveal">
-        <div class="delivery-kicker">// production safety</div>
-        <h3>What the deployment protects</h3>
-        <ul class="delivery-list">
-          <li>Preserves the production <code>.env</code> and <code>.htaccess</code> files.</li>
-          <li>Leaves server-side <code>node_modules</code> and persistent uploads in place.</li>
-          <li>Backs up the current <code>.next</code> build, <code>next.config.js</code> and public assets before activation.</li>
-          <li>Does not run <code>npm install</code> or <code>npm build</code> on the cPanel production server.</li>
-          <li>Does not run database migrations or seed scripts during deployment.</li>
-          <li>Does not use <code>rsync --delete</code> to wipe the application directory.</li>
-          <li>Does not copy the local development <code>.env</code> or local database into production.</li>
-        </ul>
-      </article>
-
-      <article class="card reveal">
-        <div class="delivery-kicker">// environment separation</div>
-        <h3>Local development vs production</h3>
-        <p>
-          Set up a separate local MariaDB database and user for development, generated
-          the Prisma client, applied the initial local migration and created a local-only
-          admin account. The local <code>.env</code> is Git-ignored; cPanel retains its own
-          production environment configuration and database credentials.
-        </p>
-        <div class="delivery-env">
-          <div><b>LOCAL · Kali Linux</b><code>localhost · brownleaf_local</code></div>
-          <div><b>PRODUCTION · cPanel / Passenger</b><code>brownleafit.com · production DB</code></div>
-        </div>
-        <p class="delivery-note">The local admin account is not a production account and is not deployed by the workflow.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="delivery-kicker">// troubleshooting &amp; verification</div>
-        <h3>Problems I worked through</h3>
-        <ul class="delivery-list">
-          <li>Aligned local development and CI with the production Node.js runtime.</li>
-          <li>Investigated SSH authentication, private-key encoding and known-host verification for Actions.</li>
-          <li>Resolved deployment staging and release-path issues on cPanel.</li>
-          <li>Checked required Next.js runtime files and build output before deployment.</li>
-          <li>Verified the deployed build through a dedicated health endpoint and live HTTP checks.</li>
-          <li>Kept production database migrations outside the automated release workflow.</li>
-        </ul>
-      </article>
-    </div>
-
-    <p class="delivery-note reveal">
-      <strong>Engineering note:</strong> This is a working small-production deployment pipeline
-      with backups, health verification and rollback handling. It is not presented as a
-      zero-downtime or enterprise-scale platform, and the historical cause of an earlier
-      hosting process-limit incident was not conclusively identified.
-    </p>
-  </div>
-</section>
-
-
-<section
-  class="security"
-  id="security"
->
-
-  <div class="container">
-
-
-    <div class="section-head reveal">
-
-
-      <div>
-
-        <div class="eyebrow">
-          // security
-        </div>
-
-        <h2>
-
-          Think like a builder.
-          Test like an attacker.
-
-        </h2>
-
-      </div>
-
-
-      <p>
-
-        Bug bounty and application-security work that
-        complements my development background.
-
-      </p>
-
-
-    </div>
-
-
-
-    <div class="security-grid">
-
-
-      <div class="security-main reveal">
-
-
-        <h3>
-          Bug bounty practice
-        </h3>
-
-
-        <p>
-
-          Reported vulnerabilities through Bugcrowd
-          and developed hands-on experience with web
-          reconnaissance, testing and security tooling.
-
-        </p>
-
-
-        <div class="stats">
-
-
-          <div class="stat">
-
-            <strong>
-              6
-            </strong>
-
-            <span>
-              vulnerabilities found
-            </span>
-
-          </div>
-
-
-          <div class="stat">
-
-            <strong>
-              3
-            </strong>
-
-            <span>
-              web app targets
-            </span>
-
-          </div>
-
-
-          <div class="stat">
-
-            <strong>
-              4
-            </strong>
-
-            <span>
-              server misconfigurations
-            </span>
-
-          </div>
-
-
-          <div class="stat">
-
-            <strong>
-              2
-            </strong>
-
-            <span>
-              sensitive data findings
-            </span>
-
-          </div>
-
-
-        </div>
-
-
-        <a
-          class="btn ghost"
-          style="margin-top:20px"
-          href="https://bugcrowd.com/h/Anurag_1225"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View Bugcrowd profile ↗
-        </a>
-
-
-      </div>
-
-
-
-      <div class="security-card reveal">
-
-
-        <div class="eyebrow">
-          tooling
-        </div>
-
-
-        <div class="bar-row">
-
-
-          <div class="bar-label">
-
-            <span>
-              Burp Suite
-            </span>
-
-            <span>
-              web testing
-            </span>
-
-          </div>
-
-
-          <div class="bar">
-
-            <i style="width:92%"></i>
-
-          </div>
-
-
-        </div>
-
-
-
-        <div class="bar-row">
-
-
-          <div class="bar-label">
-
-            <span>
-              Nuclei
-            </span>
-
-            <span>
-              automation
-            </span>
-
-          </div>
-
-
-          <div class="bar">
-
-            <i style="width:86%"></i>
-
-          </div>
-
-
-        </div>
-
-
-
-        <div class="bar-row">
-
-
-          <div class="bar-label">
-
-            <span>
-              Recon stack
-            </span>
-
-            <span>
-              discovery
-            </span>
-
-          </div>
-
-
-          <div class="bar">
-
-            <i style="width:84%"></i>
-
-          </div>
-
-
-        </div>
-
-
-
-        <div class="bar-row">
-
-
-          <div class="bar-label">
-
-            <span>
-              Secure coding
-            </span>
-
-            <span>
-              OWASP mindset
-            </span>
-
-          </div>
-
-
-          <div class="bar">
-
-            <i style="width:80%"></i>
-
-          </div>
-
-
-        </div>
-
-
-      </div>
-
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     CONTACT
-========================================================= -->
-
-<section
-  class="contact"
-  id="contact"
->
-
-  <div class="container">
-
-
-    <div class="contact-box reveal">
-
-
-      <div class="eyebrow">
-        // contact
-      </div>
-
-
-      <h2>
-        Have something worth building?
-      </h2>
-
-
-      <p>
-
-        I'm currently working as a Junior Full-Stack Developer
-        at Brown Leaf IT and am open to selected development,
-        freelance and security-focused opportunities.
-
-      </p>
-
-
-      <div class="contact-actions">
-
-
-        <a
-          class="btn primary"
-          href="mailto:anuragkarn56@gmail.com"
-        >
-          anuragkarn56@gmail.com ↗
-        </a>
-
-
-        <a
-          class="btn ghost"
-          href="https://github.com/Anurag666-bot"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub ↗
-        </a>
-
-
-        <a
-          class="btn ghost"
-          href="https://bugcrowd.com/h/Anurag_1225"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Bugcrowd ↗
-        </a>
-
-
-      </div>
-
-
-    </div>
-
-  </div>
-
-</section>
-
-
-</main>
-
-
-
-<!-- =========================================================
-     FOOTER
-========================================================= -->
-
-<footer>
-
-  <span>
-
-    Anurag Kumar Das · ©
-    <span id="year"></span>
-
-  </span>
-
-
-  <span>
-
-    built with HTML · CSS · JavaScript
-
-  </span>
-
-
-  <a href="#top">
-
-    back to top ↑
-
-  </a>
-
-</footer>
-
-
-
-<script>
-
-"use strict";
-
-
-/* =========================================================
-   TYPING ANIMATION
-========================================================= */
-
-const roles = [
-
-  "Junior Full-Stack Developer",
-  "Web Application Developer",
-  "Security Researcher",
-  "Frontend Developer",
-  "Bug Bounty Hunter",
-  "BCA Student @ Patan Campus"
-
-];
-
-const typed =
-  document.getElementById("typed");
-
-let roleIndex = 0;
-let charIndex = 0;
-let deleting = false;
-
-const prefersReducedMotion =
-  window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-
-function typeLoop(){
-
-  if(
-    !typed ||
-    prefersReducedMotion
-  ){
-
-    if(typed){
-
-      typed.textContent =
-        roles[0];
-
+    </section>
+  </main>
+
+  <footer>
+    <span>Anurag Kumar Das · © <span id="year"></span></span>
+    <span>Built with HTML · CSS · JavaScript</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script>
+    "use strict";
+    document.documentElement.classList.add("js");
+    document.body.classList.remove("no-js");
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const typed = document.getElementById("typed");
+    const roles = ["Junior Full-Stack Developer", "Web Application Developer", "Production-minded Engineer", "Security Researcher"];
+    let roleIndex = 0, charIndex = roles[0].length, deleting = false, typingTimer;
+
+    if (typed && !reducedMotion) {
+      const type = () => {
+        const role = roles[roleIndex];
+        charIndex += deleting ? -1 : 1;
+        typed.textContent = role.slice(0, charIndex);
+        let delay = deleting ? 28 : 58;
+        if (!deleting && charIndex >= role.length) { deleting = true; delay = 1500; }
+        else if (deleting && charIndex <= 0) { deleting = false; roleIndex = (roleIndex + 1) % roles.length; delay = 300; }
+        typingTimer = window.setTimeout(type, delay);
+      };
+      typingTimer = window.setTimeout(type, 1700);
     }
 
-    return;
-
-  }
-
-
-  const currentRole =
-    roles[roleIndex];
-
-
-  if(!deleting){
-
-    charIndex++;
-
-
-    typed.textContent =
-      currentRole.slice(
-        0,
-        charIndex
-      );
-
-
-    if(
-      charIndex >=
-      currentRole.length
-    ){
-
-      deleting = true;
-
-      setTimeout(
-        typeLoop,
-        1500
-      );
-
-      return;
-
-    }
-
-  }else{
-
-    charIndex--;
-
-
-    typed.textContent =
-      currentRole.slice(
-        0,
-        charIndex
-      );
-
-
-    if(charIndex <= 0){
-
-      charIndex = 0;
-
-      deleting = false;
-
-      roleIndex =
-        (roleIndex + 1) %
-        roles.length;
-
-    }
-
-  }
-
-
-  setTimeout(
-    typeLoop,
-    deleting
-      ? 35
-      : 65
-  );
-
-}
-
-
-setTimeout(
-  typeLoop,
-  500
-);
-
-
-
-/* =========================================================
-   SCROLL REVEAL
-========================================================= */
-
-const revealElements =
-  document.querySelectorAll(
-    ".reveal"
-  );
-
-
-if(
-  prefersReducedMotion ||
-  !(
-    "IntersectionObserver"
-    in window
-  )
-){
-
-  revealElements.forEach(
-    element => {
-
-      element.classList.add(
-        "show"
-      );
-
-    }
-  );
-
-}else{
-
-  const observer =
-    new IntersectionObserver(
-
-      entries => {
-
-        entries.forEach(
-          entry => {
-
-            if(
-              entry.isIntersecting
-            ){
-
-              entry.target.classList.add(
-                "show"
-              );
-
-              observer.unobserve(
-                entry.target
-              );
-
-            }
-
+    const revealItems = document.querySelectorAll(".reveal");
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      revealItems.forEach(item => item.classList.add("is-visible"));
+    } else {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
           }
-        );
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+      revealItems.forEach(item => revealObserver.observe(item));
+    }
 
-      },
+    const filterButtons = document.querySelectorAll(".filter");
+    const projectCards = document.querySelectorAll(".project-card");
+    const filterStatus = document.getElementById("filter-status");
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        filterButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        let visible = 0;
+        projectCards.forEach(card => {
+          const show = filter === "all" || card.dataset.cat === filter;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        if (filterStatus) filterStatus.textContent = `${visible} projects shown.`;
+      });
+    });
 
-      {
-        threshold:.12
+    const nav = document.getElementById("nav");
+    const menu = document.getElementById("menu");
+    const closeMenu = () => {
+      nav?.classList.remove("is-open");
+      menu?.setAttribute("aria-expanded", "false");
+      menu?.setAttribute("aria-label", "Open navigation");
+    };
+    menu?.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      menu.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    });
+    document.querySelectorAll(".navlinks a").forEach(link => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && nav?.classList.contains("is-open")) {
+        closeMenu();
+        menu?.focus();
       }
+    });
+    document.addEventListener("click", event => {
+      if (nav?.classList.contains("is-open") && !nav.contains(event.target)) closeMenu();
+    });
 
-    );
+    const year = document.getElementById("year");
+    if (year) year.textContent = new Date().getFullYear();
 
-
-  revealElements.forEach(
-    element => {
-
-      observer.observe(
-        element
-      );
-
-    }
-  );
-
-}
-
-
-
-/* =========================================================
-   PROJECT FILTER
-========================================================= */
-
-const filterButtons =
-  document.querySelectorAll(
-    ".filter"
-  );
-
-const projectCards =
-  document.querySelectorAll(
-    ".project"
-  );
-
-
-filterButtons.forEach(
-  button => {
-
-    button.addEventListener(
-      "click",
-      () => {
-
-
-        filterButtons.forEach(
-          item => {
-
-            item.classList.remove(
-              "active"
-            );
-
-            item.setAttribute(
-              "aria-pressed",
-              "false"
-            );
-
+    const sections = document.querySelectorAll("main section[id]");
+    const navAnchors = document.querySelectorAll(".navlinks a");
+    if ("IntersectionObserver" in window) {
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navAnchors.forEach(anchor => {
+              if (anchor.getAttribute("href") === `#${entry.target.id}`) anchor.setAttribute("aria-current", "location");
+              else anchor.removeAttribute("aria-current");
+            });
           }
-        );
-
-
-        button.classList.add(
-          "active"
-        );
-
-
-        button.setAttribute(
-          "aria-pressed",
-          "true"
-        );
-
-
-        const filter =
-          button.dataset.filter;
-
-
-        projectCards.forEach(
-          card => {
-
-            const category =
-              card.dataset.cat;
-
-
-            const shouldShow =
-              filter === "all" ||
-              category === filter;
-
-
-            card.classList.toggle(
-              "hidden",
-              !shouldShow
-            );
-
-          }
-        );
-
-      }
-    );
-
-  }
-);
-
-
-
-/* =========================================================
-   MOBILE NAVIGATION
-========================================================= */
-
-const nav =
-  document.getElementById(
-    "nav"
-  );
-
-const menu =
-  document.getElementById(
-    "menu"
-  );
-
-
-if(menu && nav){
-
-  menu.addEventListener(
-    "click",
-    () => {
-
-
-      const isOpen =
-        nav.classList.toggle(
-          "open"
-        );
-
-
-      menu.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-      );
-
-
-      menu.setAttribute(
-        "aria-label",
-        isOpen
-          ? "Close navigation"
-          : "Open navigation"
-      );
-
-
+        });
+      }, { rootMargin: "-35% 0px -55% 0px" });
+      sections.forEach(section => sectionObserver.observe(section));
     }
-  );
-
-}
-
-
-
-/* =========================================================
-   CLOSE MOBILE NAV
-========================================================= */
-
-document
-  .querySelectorAll(
-    ".navlinks a"
-  )
-  .forEach(
-    link => {
-
-
-      link.addEventListener(
-        "click",
-        () => {
-
-
-          if(
-            !nav ||
-            !menu
-          ){
-
-            return;
-
-          }
-
-
-          nav.classList.remove(
-            "open"
-          );
-
-
-          menu.setAttribute(
-            "aria-expanded",
-            "false"
-          );
-
-
-          menu.setAttribute(
-            "aria-label",
-            "Open navigation"
-          );
-
-
-        }
-      );
-
-    }
-  );
-
-
-
-/* =========================================================
-   ESC KEY CLOSES MOBILE NAV
-========================================================= */
-
-document.addEventListener(
-  "keydown",
-  event => {
-
-
-    if(
-      event.key === "Escape" &&
-      nav &&
-      menu
-    ){
-
-      nav.classList.remove(
-        "open"
-      );
-
-
-      menu.setAttribute(
-        "aria-expanded",
-        "false"
-      );
-
-
-      menu.setAttribute(
-        "aria-label",
-        "Open navigation"
-      );
-
-      menu.focus();
-
-    }
-
-  }
-);
-
-
-
-/* =========================================================
-   CURRENT YEAR
-========================================================= */
-
-const year =
-  document.getElementById(
-    "year"
-  );
-
-
-if(year){
-
-  year.textContent =
-    new Date()
-      .getFullYear();
-
-}
-
-
-
-/* =========================================================
-   EXTERNAL LINK SAFETY
-========================================================= */
-
-document
-  .querySelectorAll(
-    'a[target="_blank"]'
-  )
-  .forEach(
-    link => {
-
-      link.setAttribute(
-        "rel",
-        "noopener noreferrer"
-      );
-
-    }
-  );
-
-</script>
-
-
+  </script>
 </body>
 </html>
-
