@@ -37,7 +37,7 @@
     .container{width:min(var(--max),calc(100% - 44px));margin-inline:auto}
     .mono,.eyebrow,.tag,.navlinks a,.brand,.button,.date,.terminal{font-family:"DM Mono",ui-monospace,monospace}
     .muted{color:var(--muted)}
-    .section{padding:104px 0}
+    .section{padding:104px 0;scroll-margin-top:104px}
     .section-border{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
     .eyebrow{color:var(--cyan);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
     .section-heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:38px}
@@ -102,7 +102,13 @@
     .clean-list li{position:relative;padding-left:17px;margin:9px 0}
     .clean-list li::before{content:"↳";position:absolute;left:0;color:var(--cyan)}
     .skills-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
-    .skill-card{padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);min-height:145px}
+    .skills-focus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+    .skill-card{padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);min-height:145px;min-width:0}
+    .skill-card-focus{padding:22px;min-height:0}
+    .skill-card-focus .card-top{align-items:center;margin-bottom:10px}
+    .skill-card-focus .card-top h3{margin:0}
+    .skill-card-focus p{max-width:62ch;font-size:.82rem;line-height:1.75;margin:0 0 14px;color:var(--muted)}
+    .skill-card-focus .date{font-size:.62rem}
     .skill-card h3{font:.67rem "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--subtle);margin:0 0 14px}
     .tags{display:flex;flex-wrap:wrap;gap:6px}
     .tag{font-size:.63rem;color:#c4cede;padding:6px 8px;border:1px solid #2b394d;border-radius:7px;background:#0b111b}
@@ -186,7 +192,7 @@
       .hero-facts{gap:17px}.fact strong{font-size:1.1rem}
       .terminal{font-size:.67rem;padding:20px 16px;min-height:0}
       .cards-2,.projects-grid,.delivery-lower{grid-template-columns:1fr}
-      .skills-grid{grid-template-columns:1fr 1fr}
+      .skills-grid,.skills-focus-grid{grid-template-columns:1fr 1fr}
       .project-toolbar{align-items:flex-start;flex-direction:column}
       .verification{grid-template-columns:1fr 1fr}
       .pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -195,7 +201,7 @@
       footer{flex-direction:column;text-align:center}
     }
     @media(max-width:390px){
-      .skills-grid{grid-template-columns:1fr}
+      .skills-grid,.skills-focus-grid{grid-template-columns:1fr}
       .info-grid{grid-template-columns:1fr}
       .hero-actions{flex-direction:column}
       .hero-actions .button{width:100%}
@@ -360,12 +366,22 @@
           <div class="skill-card"><h3>Languages</h3><div class="tags"><span class="tag">Python</span><span class="tag">PHP</span><span class="tag">Java</span><span class="tag">C</span><span class="tag">JavaScript</span></div></div>
           <div class="skill-card"><h3>Frontend</h3><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Bootstrap</span><span class="tag tag-highlight">React</span><span class="tag tag-highlight">Next.js</span><span class="tag">Tailwind CSS</span></div></div>
           <div class="skill-card"><h3>Backend & data</h3><div class="tags"><span class="tag">Node.js</span><span class="tag tag-highlight">Django</span><span class="tag tag-highlight">Django REST Framework</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span></div></div>
-          <div class="skill-card"><h3>Engineering</h3><div class="tags"><span class="tag">REST APIs</span><span class="tag">OOP</span><span class="tag">DSA</span><span class="tag">RBAC</span><span class="tag">Transactions</span><span class="tag">Idempotency</span><span class="tag">Linux</span></div></div>
+          <div class="skill-card"><h3>Engineering</h3><div class="tags"><span class="tag">REST APIs</span><span class="tag">OOP</span><span class="tag">Data Structures & Algorithms</span><span class="tag">RBAC</span><span class="tag">Transactions</span><span class="tag">Idempotency</span><span class="tag">Linux</span></div></div>
           <div class="skill-card"><h3>Security & tooling</h3><div class="tags"><span class="tag tag-highlight">Burp Suite</span><span class="tag">Nuclei</span><span class="tag">FFUF</span><span class="tag">Subfinder</span><span class="tag">Amass</span><span class="tag">HTTPX</span><span class="tag">Katana</span><span class="tag">OWASP</span></div></div>
-          <div class="skill-card"><div class="card-top"><h3>Technical SEO</h3><span class="date">INTERMEDIATE</span></div><p class="muted" style="font-size:.8rem;margin:0 0 12px">My independent working knowledge includes the core technical and on-page practices used to improve crawlability, indexing and page quality.</p><div class="tags"><span class="tag tag-highlight">On-page SEO</span><span class="tag">Metadata</span><span class="tag">Canonical URLs</span><span class="tag">robots.txt</span><span class="tag">XML sitemap</span><span class="tag">Google Search Console</span><span class="tag">JSON-LD basics</span><span class="tag">Schema.org</span><span class="tag">Internal linking</span><span class="tag">Local SEO fundamentals</span><span class="tag">Lighthouse</span><span class="tag">PageSpeed Insights</span></div></div>
-          <div class="skill-card"><div class="card-top"><h3>DevOps & delivery</h3><span class="date">INTERMEDIATE</span></div><p class="muted" style="font-size:.8rem;margin:0 0 12px">Working knowledge of source-control workflows, application deployment and CI/CD concepts, supported by hands-on practice.</p><div class="tags"><span class="tag tag-highlight">Git</span><span class="tag">GitHub Actions</span><span class="tag">CI/CD</span><span class="tag">YAML</span><span class="tag">Bash basics</span><span class="tag">Linux</span><span class="tag">SSH / SCP</span><span class="tag">cPanel</span><span class="tag">Build automation</span><span class="tag">Health checks</span><span class="tag">Rollback concepts</span></div></div>
         </div>
-        <p class="muted reveal" style="font-size:.78rem;margin-top:16px">SEO and DevOps are areas of independent technical knowledge and ongoing practice, not skills limited to a single employer project. Proficiency labels are self-assessed and reflect my current working level.</p>
+        <div class="skills-focus-grid reveal">
+          <article class="skill-card skill-card-focus">
+            <div class="card-top"><h3>Technical SEO</h3><span class="date">INTERMEDIATE</span></div>
+            <p>Independent working knowledge of on-page and technical SEO practices for crawlability, indexing, search appearance and website quality.</p>
+            <div class="tags"><span class="tag tag-highlight">On-page SEO</span><span class="tag">Metadata</span><span class="tag">Canonical URLs</span><span class="tag">robots.txt</span><span class="tag">XML sitemap</span><span class="tag">Google Search Console</span><span class="tag">JSON-LD</span><span class="tag">Schema.org</span><span class="tag">Internal linking</span><span class="tag">Local SEO</span><span class="tag">Lighthouse</span><span class="tag">PageSpeed Insights</span></div>
+          </article>
+          <article class="skill-card skill-card-focus">
+            <div class="card-top"><h3>DevOps & delivery</h3><span class="date">INTERMEDIATE</span></div>
+            <p>Working knowledge of source control, deployment workflows and CI/CD, supported by hands-on practice with application delivery.</p>
+            <div class="tags"><span class="tag tag-highlight">Git</span><span class="tag">GitHub Actions</span><span class="tag">CI/CD</span><span class="tag">YAML</span><span class="tag">Bash scripting</span><span class="tag">Linux</span><span class="tag">SSH / SCP</span><span class="tag">cPanel</span><span class="tag">Build automation</span><span class="tag">Health checks</span><span class="tag">Rollback & recovery</span></div>
+          </article>
+        </div>
+        <p class="muted reveal" style="font-size:.72rem;margin-top:15px">SEO and DevOps are independent areas of technical knowledge and ongoing practice, not skills limited to a single employer project. Proficiency labels are self-assessed and reflect my current working level.</p>
       </div>
     </section>
 
@@ -389,7 +405,7 @@
           <article class="card project-card reveal" data-cat="fullstack">
             <div class="project-heading"><span class="project-icon">🌐</span><div><h3>Brown Leaf IT Website</h3><small>PROFESSIONAL WORK · BROWN LEAF IT</small></div><a class="project-out" href="https://brownleafit.com" target="_blank" rel="noopener noreferrer" aria-label="Visit Brown Leaf IT website">↗</a></div>
             <p>Professional development work on the company website, its content-managed admin area and the application's delivery workflow.</p>
-            <ul class="clean-list"><li>Built and maintained the website and admin experience.</li><li>Implemented modules for services, blog, portfolio, testimonials, team, FAQ, clients and leads.</li><li>Added team-member photo upload support.</li><li>Implemented technical SEO foundations: centralized metadata, canonical URLs, Open Graph, Twitter metadata, robots.txt and XML sitemap.</li><li>Added and audited Schema.org JSON-LD, service and blog metadata, internal links and local business information.</li><li>Verified the website with Google Search Console and configured indexing foundations.</li><li>Implemented a GitHub Actions CI/CD workflow with automated build, secure deployment, health checks and rollback handling.</li></ul>
+            <ul class="clean-list"><li>Built and maintained the company website and its content-managed admin experience, including core content modules and team-member photo support.</li><li>Contributed technical SEO foundations: centralized metadata, canonical URLs, robots.txt, XML sitemap, structured data and internal linking.</li><li>Verified website ownership in Google Search Console and configured sitemap and indexing workflows.</li><li>Implemented a GitHub Actions CI/CD workflow for automated builds, secure deployment, health checks and rollback handling.</li></ul>
             <div class="tags"><span class="tag tag-highlight">Next.js</span><span class="tag">Technical SEO</span><span class="tag">JSON-LD</span><span class="tag">Google Search Console</span><span class="tag">CI/CD</span></div>
           </article>
           <article class="card project-card reveal" data-cat="fullstack">
@@ -573,7 +589,7 @@
           <article class="security-feature reveal">
             <div class="delivery-label">Bug bounty practice</div>
             <h3>10+ security reports submitted</h3>
-            <p>Submitted more than 10 security reports through private bug bounty programs, gaining hands-on experience with web reconnaissance, vulnerability assessment, web application testing and security tooling. Private program names, report details and non-public findings are not disclosed.</p>
+            <p>Submitted more than 50 security reports through private bug bounty programs, gaining hands-on experience with web reconnaissance, vulnerability assessment, web application testing and security tooling. Private program names, report details and non-public findings are not disclosed.</p>
             <div class="security-stats">
               <div class="security-stat"><strong>6</strong><span>vulnerabilities found</span></div>
               <div class="security-stat"><strong>3</strong><span>web app targets</span></div>
